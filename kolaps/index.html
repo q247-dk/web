@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolaps je zde.</title>
+<meta name="description" content="Každá nová technologie nám něco usnadní a žádná sama o sobě nepálí. Dlouhé čtení o umělé inteligenci, závislosti a o tom, co z nás zbude.">
+<meta name="author" content="Dalibor">
+<link rel="canonical" href="https://q247.live/kolaps/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:title" content="Kolaps je zde.">
+<meta property="og:description" content="Každá nová technologie nám něco usnadní a žádná sama o sobě nepálí. Dlouhé čtení o umělé inteligenci, závislosti a o tom, co z nás zbude.">
+<meta property="og:url" content="https://q247.live/kolaps/">
+<meta property="og:image" content="https://q247.live/kolaps/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Literata;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Literata;font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-ext-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Literata;font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Schibsted;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:Schibsted;font-weight:400 900;font-display:swap;src:url(fonts/schibsted-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+/* --t = teplota stránky, 0 nahoře, 1 na konci textu */
+:root{--t:0;color-scheme:light;
+  --cool:#eff5f7;--hot:#ffe3d0;--ink:#17222a;--soft:#4c5860;--rule:#17222a2e;
+  --bg:color-mix(in oklab,var(--hot) calc(var(--t)*100%),var(--cool));
+  --heat:color-mix(in oklab,#b8260f calc(var(--t)*100%),#1f6c8c);
+  --serif:Literata,Georgia,serif;--sans:Schibsted,system-ui,sans-serif;
+  --cds-text-primary:var(--ink);--cds-text-secondary:var(--soft);--cds-chart-axis:#84929a;--cds-surface-1:#fdfdfb;
+  --cds-chart-categorical-1:#2b7fa3;--cds-chart-status-good:#4f9a52;--cds-chart-status-critical:#cf3a1e;--cds-chart-status-warning:#f0a72c}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;
+  --cool:#0f1a20;--hot:#34140c;--ink:#ece9e3;--soft:#b3b6b5;--rule:#ece9e333;
+  --heat:color-mix(in oklab,#ff8a66 calc(var(--t)*100%),#7cc0dc);
+  --cds-chart-axis:#7d8b93;--cds-surface-1:#1d2a31;--cds-chart-categorical-1:#5cb0d3;--cds-chart-status-good:#6bb56d;--cds-chart-status-critical:#ee6347}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.1875rem/1.68 var(--serif);overflow-wrap:break-word}
+a{color:inherit;text-decoration-color:var(--heat);text-decoration-thickness:.09em;text-underline-offset:.18em}
+a:hover{color:var(--heat)}
+:focus-visible{outline:3px solid var(--heat);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--bg);padding:8px 14px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);font:600 .875rem/1 var(--sans)}
+.bar div{display:flex;justify-content:space-between;gap:16px;align-items:center;height:46px;padding:0 20px;max-width:1180px;margin:auto}
+.bar a{text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.bar output{color:var(--heat);white-space:nowrap}
+.bar i{display:block;height:3px;background:var(--rule)}
+.bar i::after{content:"";display:block;height:100%;background:var(--heat);transform:scaleX(var(--t));transform-origin:0 0}
+
+.wrap{padding:0 20px}
+.wrap>*{max-width:680px;margin-left:auto;margin-right:auto}
+.head{max-width:1040px;padding:clamp(36px,7vw,88px) 0 0}
+h1,h2,h3{font-family:var(--sans);text-wrap:balance;margin:0}
+h1{font-weight:850;font-size:clamp(3.5rem,14vw,9.5rem);line-height:.9;letter-spacing:-.045em}
+.deck{font-size:clamp(1.375rem,3.4vw,2.125rem);line-height:1.3;font-style:italic;margin:clamp(20px,3vw,32px) 0 0;text-wrap:balance}
+.by{font:500 .9375rem/1.5 var(--sans);color:var(--soft);margin:20px 0 0}
+p{margin:0 0 1.3em;text-wrap:pretty}
+.lead{font-size:1.375rem;line-height:1.55}
+figure{margin:clamp(36px,6vw,60px) auto}
+.wrap>figure{max-width:860px}
+.wrap>figure.hero{max-width:1040px;margin-top:clamp(28px,5vw,56px)}
+figure svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;text-align:center}
+
+.toc{margin-top:48px;margin-bottom:0;border-block:1px solid var(--rule);font-family:var(--sans)}
+.toc summary{cursor:pointer;font-weight:700;padding:16px 0;font-size:1.0625rem}
+.toc p{font-weight:700;font-size:.9375rem;margin:14px 0 4px;line-height:1.4}
+.toc ol{margin:0 0 18px;padding:0 0 0 2.1em;font-size:1rem;line-height:1.4}
+.toc li{padding:5px 0}.toc li::marker{color:var(--soft);font-variant-numeric:tabular-nums}
+.toc li a{text-decoration:none}.toc li a:hover{text-decoration:underline}
+
+.wrap>.part{max-width:1040px;margin-top:clamp(88px,14vw,168px);padding-top:18px;border-top:6px solid var(--heat)}
+.part span{display:block;color:var(--heat);font-weight:700;font-size:1.125rem;letter-spacing:0;line-height:1.4;margin-bottom:10px}
+.part{font-weight:800;font-size:clamp(2.125rem,6.4vw,4.5rem);line-height:1.02;letter-spacing:-.03em}
+.chap{margin-top:clamp(56px,9vw,88px);margin-bottom:26px;font-weight:750;font-size:clamp(1.625rem,4.6vw,2.125rem);line-height:1.15;letter-spacing:-.018em}
+.chap em{display:block;font:italic 400 clamp(1.25rem,3.4vw,1.5rem)/1.35 var(--serif);letter-spacing:0;margin-top:10px;color:var(--soft)}
+.pull{margin:44px auto;font:700 clamp(1.625rem,4.8vw,2.375rem)/1.2 var(--sans);letter-spacing:-.022em;text-wrap:balance;color:var(--heat)}
+.wrap>.pull{max-width:760px}
+.roads{padding-left:1.4em;margin-bottom:1.3em}.roads li{margin-bottom:.6em}.roads p{margin:0}
+.ev{margin-top:36px;font:400 1rem/1.5 var(--sans);border-top:1px solid var(--rule);padding-top:16px}
+.ev h4{margin:0 0 10px;font-size:1rem;font-weight:750}
+.ev ul{list-style:none;margin:0;padding:0}
+.ev li{padding:9px 0}.ev p{margin:0}
+.ev b{font-weight:700}
+.end{margin-top:88px;margin-bottom:0;padding:22px 0 72px;border-top:6px solid var(--heat);font:500 1rem/1.5 var(--sans);color:var(--soft)}
+@media (min-width:760px){body{font-size:1.3125rem}.lead{font-size:1.5rem}}
+@media (max-width:600px){.wrap>figure{margin-left:-20px;margin-right:-20px;padding:0 6px}figcaption{padding:0 14px}figure svg text{font-size:20px}figure svg [x="630"]{transform:translateX(-14px)}}
+@media print{.bar,.toc{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#text">Přeskočit na text</a>
+<div class="bar"><div><a href="#top" id="now">Kolaps je zde.</a><output id="temp" aria-hidden="true">20,00 °C</output></div><i></i></div>
+<main class="wrap" id="top">
+<header class="head">
+<h1>Kolaps je zde.</h1>
+<p class="deck">Otázka nezní zda, ale kdy</p>
+<p class="by">Dalibor · <time datetime="2026-12-22">22. prosince 2026</time> · 33 minut čtení</p>
+</header>
+<figure class=hero><svg viewBox="0 0 760 400" role="img" aria-label="Spokojená žába v hrnci s vodou, která se pomalu ohřívá"><g><path d="M236 128q-12 -14 0 -28t0 -28" fill="none" stroke="var(--cds-chart-axis)" stroke-width="3" stroke-linecap="round" opacity="0.5"></path><path d="M280 100q-12 -14 0 -28t0 -28" fill="none" stroke="var(--cds-chart-axis)" stroke-width="3" stroke-linecap="round" opacity="0.5"></path><path d="M490 100q-12 -14 0 -28t0 -28" fill="none" stroke="var(--cds-chart-axis)" stroke-width="3" stroke-linecap="round" opacity="0.5"></path><path d="M528 128q-12 -14 0 -28t0 -28" fill="none" stroke="var(--cds-chart-axis)" stroke-width="3" stroke-linecap="round" opacity="0.5"></path></g><g><ellipse cx="380" cy="182" rx="190" ry="28" fill="var(--cds-surface-1)" stroke="var(--cds-text-primary)" stroke-width="3"></ellipse><ellipse cx="380" cy="186" rx="178" ry="21" fill="var(--cds-chart-categorical-1)" fill-opacity="0.35"></ellipse></g><g><circle cx="338" cy="104" r="25" fill="var(--cds-chart-status-good)"></circle><circle cx="422" cy="104" r="25" fill="var(--cds-chart-status-good)"></circle><path d="M288 196Q284 112 380 108Q476 112 472 194Q380 214 288 194Z" fill="var(--cds-chart-status-good)"></path><g fill="none" stroke="var(--cds-surface-1)" stroke-width="4" stroke-linecap="round"><path d="M325 106q13 -13 26 0"></path><path d="M409 106q13 -13 26 0"></path><path d="M330 146q50 34 100 0"></path></g><circle cx="318" cy="144" r="8" fill="var(--cds-chart-status-critical)" fill-opacity="0.45"></circle><circle cx="442" cy="144" r="8" fill="var(--cds-chart-status-critical)" fill-opacity="0.45"></circle></g><g><path d="M190 184Q196 212 380 212Q564 212 570 184V296Q570 326 540 326H220Q190 326 190 296Z" fill="var(--cds-surface-1)" stroke="var(--cds-text-primary)" stroke-width="3" stroke-linejoin="round"></path><path d="M190 184Q196 212 380 212Q564 212 570 184V296Q570 326 540 326H220Q190 326 190 296Z" fill="var(--cds-chart-axis)" fill-opacity="0.18"></path><path d="M190 222H160Q146 222 146 238T160 254H190M570 222H600Q614 222 614 238T600 254H570" fill="none" stroke="var(--cds-text-primary)" stroke-width="8" stroke-linecap="round"></path></g><g><g><path d="M245 364Q240 350.5 260 337Q280 350.5 275 364Z" fill="var(--cds-chart-status-warning)"></path><path d="M253 364Q251 355.9 260 347.8Q269 355.9 267 364Z" fill="var(--cds-chart-status-critical)"></path></g><g><path d="M285 364Q280 347 300 330Q320 347 315 364Z" fill="var(--cds-chart-status-warning)"></path><path d="M293 364Q291 353.8 300 343.6Q309 353.8 307 364Z" fill="var(--cds-chart-status-critical)"></path></g><g><path d="M325 364Q320 350.5 340 337Q360 350.5 355 364Z" fill="var(--cds-chart-status-warning)"></path><path d="M333 364Q331 355.9 340 347.8Q349 355.9 347 364Z" fill="var(--cds-chart-status-critical)"></path></g><g><path d="M365 364Q360 347 380 330Q400 347 395 364Z" fill="var(--cds-chart-status-warning)"></path><path d="M373 364Q371 353.8 380 343.6Q389 353.8 387 364Z" fill="var(--cds-chart-status-critical)"></path></g><g><path d="M405 364Q400 350.5 420 337Q440 350.5 435 364Z" fill="var(--cds-chart-status-warning)"></path><path d="M413 364Q411 355.9 420 347.8Q429 355.9 427 364Z" fill="var(--cds-chart-status-critical)"></path></g><g><path d="M445 364Q440 347 460 330Q480 347 475 364Z" fill="var(--cds-chart-status-warning)"></path><path d="M453 364Q451 353.8 460 343.6Q469 353.8 467 364Z" fill="var(--cds-chart-status-critical)"></path></g><g><path d="M485 364Q480 350.5 500 337Q520 350.5 515 364Z" fill="var(--cds-chart-status-warning)"></path><path d="M493 364Q491 355.9 500 347.8Q509 355.9 507 364Z" fill="var(--cds-chart-status-critical)"></path></g><line x1="200" x2="560" y1="366" y2="366" stroke="var(--cds-text-primary)" stroke-width="5" stroke-linecap="round"></line></g><g><rect x="669" y="70" width="26" height="218" rx="13" fill="var(--cds-surface-1)" stroke="var(--cds-text-primary)" stroke-width="3"></rect><circle cx="682" cy="302" r="26" fill="var(--cds-chart-status-critical)" stroke="var(--cds-text-primary)" stroke-width="3"></circle><rect x="676" y="104" width="12" height="186" rx="6" fill="var(--cds-chart-status-critical)"></rect><g stroke="var(--cds-text-primary)" stroke-width="2" stroke-linecap="round"><line x1="702" x2="724" y1="100" y2="100"></line><line x1="702" x2="712" y1="130" y2="130"></line><line x1="702" x2="712" y1="160" y2="160"></line><line x1="702" x2="712" y1="190" y2="190"></line><line x1="702" x2="712" y1="220" y2="220"></line><line x1="702" x2="712" y1="250" y2="250"></line></g></g></svg><figcaption>Zatím je příjemně.</figcaption></figure>
+<article id="text" class="wrap" style="max-width:none;padding:0">
+<p class=lead>Ještě před dvěma lety jsme umělou inteligenci viděli jen jako jednoduchý chat. Zeptali jsme se, ona odpověděla, někdy dobře, někdy směšně špatně. Byla to hračka.</p>
+<p>Vloni jsem se zařekl, že už v práci nebudu vytvářet žádné prezentace ručně. Znělo to jako drobnost, jako úleva od otravné práce.</p>
+<p>Dnes jsme o rok dál. To, jak se umělá inteligence za tu dobu vyvinula, je nevídané a budí to obavy. Letos poprvé zažívám vážné existenční obavy.</p>
+<p>Když jsme kdysi viděli Matrix a později film Her, mysleli jsme si, že tohle jednou přijde, ale že se toho nedožijeme. Dnes je to tady. A ani jsme si neuvědomili, co všechno to znamená.</p>
+<p>Jsme jako žába v tom známém příběhu o hrnci na plotně. Voda se stále zahřívá a zahřívá a nám se to líbí. Je nám příjemně teploučko, protože nás všechny ty nové technologie tak baví. Každá nám něco usnadní, každá nás něčím potěší a žádná sama o sobě nepálí.</p>
+<p>Jednoho dne ale teplota vzroste o jednu setinku stupně. Bude stačit opravdu málo. A nastane kolaps.</p>
+<p>Jsem čím dál tím víc přesvědčen, že toto jsou poslední Vánoce, jak jsme je dosud znali.</p>
+<details class="toc"><summary>Obsah: 27 kapitol</summary><nav aria-label="Obsah"><p>Část I: Svět, na který jsme si zvykli a už ho skoro nevnímáme</p><ol start="1"><li><a href="#k1">Od telegrafu k internetu</a></li><li><a href="#k2">Slib decentralizace</a></li><li><a href="#k3">Doba plastová</a></li><li><a href="#k4">Sítě, které zesilují šok</a></li><li><a href="#k5">Každý ve svém světě</a></li><li><a href="#k6">Noví guruové</a></li><li><a href="#k7">Komu to patří</a></li></ol><p>Část II: Co se mění právě teď a zrychluje</p><ol start="8"><li><a href="#k8">Myšlení</a></li><li><a href="#k9">Realita</a></li><li><a href="#k10">Soukromí a řeč</a></li><li><a href="#k11">Až porozumíme zvířatům</a></li><li><a href="#k12">Bezpečnost</a></li><li><a href="#k13">V čích rukou</a></li><li><a href="#k14">Nová atomová bomba</a></li><li><a href="#k15">Konec vzácnosti</a></li></ol><p>Část III: Kde to pocítí každý z nás</p><ol start="16"><li><a href="#k16">Práce a vzdělání</a></li><li><a href="#k17">Medicína</a></li><li><a href="#k18">Obchod</a></li><li><a href="#k19">Děti</a></li><li><a href="#k20">Soumrak politiků, jak jsme je znali</a></li></ol><p>Část IV: Kam to může dojít a co s tím ještě můžeme udělat</p><ol start="21"><li><a href="#k21">Prvních 72 hodin</a></li><li><a href="#k22">Stroj, který staví sám sebe</a></li><li><a href="#k23">Tři možné cesty</a></li><li><a href="#k24">Vědomí</a></li><li><a href="#k25">Život bez konce</a></li><li><a href="#k26">Co bude mít největší hodnotu</a></li><li><a href="#k27">K čemu jsme</a></li></ol></nav></details>
+<h2 class="part" id="cast-1"><span>Část I</span>Svět, na který jsme si zvykli a už ho skoro nevnímáme</h2>
+<h3 class="chap" id="k1">1. Od telegrafu k internetu <em>Kdy se z propojení stává závislost?</em></h3>
+<p>Elektřina, telegraf, telefon, globální obchod, internet. Každý z těch vynálezů svět o kus zmenšil. Zpráva, která kdysi cestovala týdny, dorazí hned. Zboží z druhého konce planety leží druhý den za dveřmi.</p>
+<p>S každým spojením ale přibyla i závislost. Kdo je připojený, ten počítá s tím, že připojení funguje. Většinou funguje, a tak na ně zapomínáme. Připomene se až ve chvíli, kdy zmizí.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Duben 2025:</b> <a href="https://heise.de/-10725919" rel="noopener">blackout ve Španělsku a Portugalsku</a> zasáhl asi 60 milionů lidí, místy trval <a href="https://heise.de/-11224775" rel="noopener">až 16 hodin</a>.</li>
+<li><b>Červenec 2024:</b> vadná aktualizace firmy CrowdStrike vyřadila <a href="https://techcrunch.com/2024/07/20/microsoft-says-8-5m-windows-devices-were-affected-by-crowdstrike-outage/" rel="noopener">8,5 milionu počítačů s Windows</a>, méně než jedno procento všech.</li>
+</ul></aside>
+<h3 class="chap" id="k2">2. Slib decentralizace <em>Kolik firem unese svět na svých bedrech?</em></h3>
+<p>Internet měl moc rozptýlit. Neměl mít střed, každý mohl být vysílačem i příjemcem. Skutečnost je jiná. Firmy stojí na produktech několika dodavatelů, lidé na několika sociálních sítích a největších obchodech. Vodárny, banky, potravináři i prodejci pohonných hmot mají vlastní systémy, ale i ty se často opírají o stejné základy.</p>
+<figure><svg viewBox="0 0 760 320" role="img" aria-label="Vlevo síť bez středu, vpravo síť, kde všechno vede přes jeden uzel" font-size="16"><defs><marker id="net-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--cds-chart-axis)"></path></marker></defs><g transform="translate(20 0)"><line x1="60" y1="90" x2="130" y2="60" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="130" y1="60" x2="210" y2="84" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="210" y1="84" x2="272" y2="142" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="272" y1="142" x2="250" y2="218" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="250" y1="218" x2="178" y2="258" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="178" y1="258" x2="96" y2="240" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="96" y1="240" x2="48" y2="170" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="48" y1="170" x2="60" y2="90" stroke="var(--cds-chart-axis)" stroke-width="2"></line><g stroke="var(--cds-chart-axis)" stroke-width="2"><line x1="60" y1="90" x2="158" y2="160"></line><line x1="210" y1="84" x2="158" y2="160"></line><line x1="250" y1="218" x2="158" y2="160"></line><line x1="96" y1="240" x2="158" y2="160"></line><line x1="130" y1="60" x2="272" y2="142"></line><line x1="48" y1="170" x2="178" y2="258"></line></g><circle cx="60" cy="90" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="130" cy="60" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="210" cy="84" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="272" cy="142" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="250" cy="218" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="178" cy="258" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="96" cy="240" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="48" cy="170" r="13" fill="var(--cds-chart-categorical-1)"></circle><circle cx="158" cy="160" r="13" fill="var(--cds-chart-categorical-1)"></circle></g><line x1="344" x2="414" y1="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="3" marker-end="url(#net-arrow)"></line><g transform="translate(440 0)"><line x1="60" y1="90" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="130" y1="60" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="210" y1="84" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="272" y1="142" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="250" y1="218" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="178" y1="258" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="96" y1="240" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><line x1="48" y1="170" x2="160" y2="160" stroke="var(--cds-chart-axis)" stroke-width="2"></line><circle cx="60" cy="90" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="130" cy="60" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="210" cy="84" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="272" cy="142" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="250" cy="218" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="178" cy="258" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="96" cy="240" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="48" cy="170" r="9" fill="var(--cds-chart-categorical-1)"></circle><circle cx="160" cy="160" r="46" fill="var(--cds-chart-status-critical)"></circle></g><text x="180" y="304" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Slib</text><text x="600" y="304" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Skutečnost</text></svg><figcaption>Internet měl moc rozptýlit.</figcaption></figure>
+<p>Umělá inteligence jde stejnou cestou. Většina lidí používá jen několik modelů, protože vyvinout velký model si může dovolit málokdo.</p>
+<p>Výpadek jednoho systému svět nezastaví. Nebezpečnější je výpadek, který trvá dlouho nebo s sebou strhne další.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Listopad 2026:</b> výpadek <a href="https://www.techrepublic.com/article/news-november-2026-tech-outages-timeline/" rel="noopener">Microsoft 365</a> trval skoro 24 hodin. Ve stejném týdnu měly potíže i Amazon, americké letectví a banky. Společná příčina se nepotvrdila.</li>
+<li><b>Říjen 2025:</b> <a href="https://builtin.com/articles/aws-outage-what-happened" rel="noopener">výpadek Amazon Web Services</a> odřízl lidi od bankovních účtů i odbavení na lety.</li>
+</ul></aside>
+<h3 class="chap" id="k3">3. Doba plastová <em>Poznáme vedlejší účinky dřív než u plastu?</em></h3>
+<p>Plast byl zázrak. Lehký, levný, krásný a k nerozeznání od skutečného. Dal se z něj vyrobit skoro každý předmět. Účet přišel až po desetiletích: v mořích, v půdě a nakonec i v nás.</p>
+<p>Umělá inteligence připomíná plast víc, než by se zdálo. Také dokáže napodobit skoro cokoli, levně a ve velkém. Plast zamořil životní prostředí. Umělá inteligence může zamořit prostředí, ve kterém poznáváme, co je pravda.</p>
+<p>Plastu jsme se nezbavili. Učíme se rozlišovat, kde pomáhá a kde škodí. Trvalo nám to dlouho.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Březen 2022:</b> vědci z Amsterdamu poprvé našli <a href="https://vu.nl/en/news/2022/microplastics-found-in-human-bloodstream" rel="noopener">plastové částice v lidské krvi</a>, zhruba u tří čtvrtin z 22 dárců. Dopad na zdraví zatím není jasný.</li>
+</ul></aside>
+<h3 class="chap" id="k4">4. Sítě, které zesilují šok <em>Kdo má brzdit a kdo hlídá toho, kdo brzdí?</em></h3>
+<p>Dřív se poplašná zpráva šířila pomalu a noviny, rozhlas i televize za ni nesly odpovědnost. Dnes může vysílat každý a hned. Systémy sítí navíc zesilují to, co upoutá pozornost, a šok ji upoutá nejlépe.</p>
+<p>Po stejné síti a na stejné obrazovce přijde nevinné video hrajících si veverek i přímý přenos vraždy nebo mučení. Mezi nimi je jeden pohyb palcem. Televize by takový záběr nepustila. Na síti se video spustí samo, dřív než se člověk rozhodne, jestli ho chce vidět.</p>
+<p>Pravidla existují a platformy obsah moderují. Moderace je ale nerovnoměrná a trest pomalý. Lež se šíří v sekundách, rozhodnutí úřadu přichází po letech. Druhá strana mince je stejně vážná: příliš tvrdý zásah může omezit svobodu slova.</p>
+<p>Covid ukázal, jak citlivá společnost je. Strach, nejistota a záplava informací stačily k tomu, aby se hádaly rodiny i státy.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Prosinec 2025:</b> síť X dostala <a href="https://merlin.obs.coe.int/article/10447" rel="noopener">první pokutu podle evropského nařízení o digitálních službách</a>, 120 milionů eur. Řízení trvalo dva roky a týkalo se transparentnosti, ne poplašných zpráv.</li>
+<li><b>Září 2025:</b> záběry vraždy amerického aktivisty Charlieho Kirka se na sítích <a href="https://www.ctvnews.ca/world/article/widespread-availability-of-graphic-charlie-kirk-shooting-video-shows-content-moderation-challenges/" rel="noopener">samy přehrávaly milionům lidí</a>, i těm, kteří je vidět nechtěli.</li>
+<li><b>Květen 2024:</b> síť X po škrtech uváděla jazykové experty na moderaci <a href="https://www.euronews.com/2024/05/14/x-seeks-dsa-compliance-with-auto-content-check-company-says" rel="noopener">jen pro sedm jazyků EU</a>. Čeština mezi nimi nebyla.</li>
+<li><b>Březen 2020:</b> <a href="https://medicalxpress.com/news/2020-03-eu-ministers-urge-members-anti-virus.pdf" rel="noopener">Německo, Francie i Česko</a> omezily vývoz zdravotnického materiálu, přestože ho sousední státy potřebovaly.</li>
+</ul></aside>
+<h3 class="chap" id="k5">5. Každý ve svém světě <em>O čem si budeme povídat, když každý viděl něco jiného?</em></h3>
+<p>Kdysi byla společným světem rodina a vesnice. Pak přišla televize. Všichni viděli stejný seriál ve stejnou dobu a druhý den o něm mluvili v práci, ve škole i v obchodě. Shodnout se nemuseli, ale mluvili o tomtéž.</p>
+<p>Dnes má každý svou vlastní obrazovku a na ní svůj vlastní svět. Sítě se přizpůsobují každému zvlášť. Vytvářejí králičí nory, ve kterých jedno video vede k dalšímu, o něco ostřejšímu. Dva lidé u jednoho stolu tak mohou žít ve dvou různých skutečnostech.</p>
+<figure><svg viewBox="0 0 760 390" role="img" aria-label="Dva lidé u jednoho stolu, každý hledí do telefonu a vidí jiný svět"><g><rect x="40" y="20" width="290" height="116" rx="28" fill="var(--cds-chart-categorical-1)" fill-opacity="0.14" stroke="var(--cds-chart-categorical-1)" stroke-width="3"></rect><circle cx="104" cy="66" r="18" fill="var(--cds-chart-status-warning)"></circle><path d="M66 112Q112 74 158 112T250 112T304 104" fill="none" stroke="var(--cds-chart-categorical-1)" stroke-width="5" stroke-linecap="round"></path><path d="M176 62q10 -10 20 0q10 -10 20 0M232 48q8 -8 16 0q8 -8 16 0" fill="none" stroke="var(--cds-chart-categorical-1)" stroke-width="4" stroke-linecap="round"></path><circle cx="204" cy="152" r="8" fill="var(--cds-chart-categorical-1)" fill-opacity="0.5"></circle><circle cx="214" cy="172" r="5" fill="var(--cds-chart-categorical-1)" fill-opacity="0.5"></circle></g><g><rect x="430" y="20" width="290" height="116" rx="28" fill="var(--cds-chart-status-critical)" fill-opacity="0.14" stroke="var(--cds-chart-status-critical)" stroke-width="3"></rect><path d="M456 108L500 50L528 92L566 38L606 100L640 58L694 108" fill="none" stroke="var(--cds-chart-status-critical)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M538 30L523 52H537L527 72" fill="none" stroke="var(--cds-chart-status-warning)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="556" cy="152" r="8" fill="var(--cds-chart-status-critical)" fill-opacity="0.5"></circle><circle cx="546" cy="172" r="5" fill="var(--cds-chart-status-critical)" fill-opacity="0.5"></circle></g><g><path d="M156 324Q152 246 218 246Q276 246 280 324Z" fill="var(--cds-text-primary)"></path><circle cx="226" cy="212" r="30" fill="var(--cds-text-primary)"></circle><path d="M250 288L304 274" stroke="var(--cds-text-primary)" stroke-width="16" stroke-linecap="round"></path><polygon points="312,246 254,204 256,226" fill="var(--cds-chart-categorical-1)" fill-opacity="0.35"></polygon><rect x="304" y="238" width="13" height="44" rx="4" transform="rotate(16 310 260)" fill="var(--cds-chart-categorical-1)" stroke="var(--cds-surface-1)" stroke-width="2"></rect></g><g><path d="M604 324Q608 246 542 246Q484 246 480 324Z" fill="var(--cds-text-primary)"></path><circle cx="534" cy="212" r="30" fill="var(--cds-text-primary)"></circle><path d="M510 288L456 274" stroke="var(--cds-text-primary)" stroke-width="16" stroke-linecap="round"></path><polygon points="448,246 506,204 504,226" fill="var(--cds-chart-status-critical)" fill-opacity="0.35"></polygon><rect x="443" y="238" width="13" height="44" rx="4" transform="rotate(-16 450 260)" fill="var(--cds-chart-status-critical)" stroke="var(--cds-surface-1)" stroke-width="2"></rect></g><g><rect x="120" y="322" width="520" height="14" rx="7" fill="var(--cds-chart-axis)"></rect><path d="M170 336V378M590 336V378" stroke="var(--cds-chart-axis)" stroke-width="10" stroke-linecap="round"></path></g></svg><figcaption>Jeden stůl, dvě skutečnosti.</figcaption></figure>
+<p>Pozornost nejlépe udrží spor. Proto se k nám častěji dostane šokující a černobílé vidění světa než to, co leží uprostřed. Svět pak vypadá rozdělenější, než jaký je, a my se podle toho začneme chovat. Napětí mezi lidmi roste.</p>
+<p>Společná obrazovka ovšem neznamenala pravdu. Před rokem 1989 u nás všichni sledovali stejné zprávy, protože jiné vysílat nesměly. Lidé se nenáviděli i dávno před internetem. Nové je, že rozdělení vzniká každému na míru, nepřetržitě a jako vedlejší účinek obchodního modelu.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Listopad 2025:</b> v <a href="https://www.eurekalert.org/news-releases/1107227" rel="noopener">pokusu s 1 256 uživateli sítě X</a> stačilo změnit pořadí příspěvků. Víc nepřátelského obsahu <a href="https://www.ebsco.com/articles/communication-and-mass-media/8b238af5-c288-5155-b067-157ad8c28f37/reranking-partisan-animosity-in-algorithmic-social-media-feeds-alters-affective-polarization" rel="noopener">zvýšilo nevraživost vůči druhému táboru, méně ji snížilo</a>.</li>
+<li><b>Leden 2022:</b> přehled výzkumů z Oxfordu dospěl k tomu, že úplně uzavřené názorové bubliny jsou <a href="https://ora.ox.ac.uk/objects/uuid:6e357e97-7b16-450a-a827-a92c93729a08" rel="noopener">méně časté, než se soudí</a>. Ve Velké Británii v nich podle odhadů žije <a href="https://royalsociety.org/-/media/policy/projects/online-information-environment/oie-echo-chambers.pdf" rel="noopener">6 až 8 % lidí</a>.</li>
+</ul></aside>
+<h3 class="chap" id="k6">6. Noví guruové <em>Komu uvěříme, když hledáme smysl?</em></h3>
+<p>Když se svět mění, lidé hledají smysl toho všeho. V historii v takových chvílích vždy přicházeli guruové, nová náboženství, víry a sekty. Mohou být zcela neškodné, třeba různé ezoterické směry. Některé ale ničí ty, kdo jim uvěří, nebo vraždí lidi okolo.</p>
+<p>Dřív nebylo tak snadné nalákat ovečky a řídit je na dálku. Guru je musel potkat, získat a držet pohromadě. Dnes stačí telefon. Králičí nora přivede zranitelného člověka, uměle vytvořená realita ho udrží a pokyn přijde zprávou. Ten, kdo řídí, nemusí nikdy vidět toho, koho řídí.</p>
+<p>Na druhém konci může být kdokoli. Jednou sekta, jindy džihádisté, jindy Rusko, které si najímá lidi na hybridní útoky po Evropě a rozdmýchává napětí ve společnosti. Pohnutky se liší: víra, touha někam patřit, peníze. Cesta k člověku je podobná.</p>
+<p>Guru už nemusí být ani člověk. Někteří lidé věří, že jim skryté pravdy zjevuje sám chatbot.</p>
+<p>Ne za každým násilím ale někdo další stojí. Útok na Filozofické fakultě Univerzity Karlovy v prosinci 2023 nebyl podle policie zkrat zmateného člověka. Student ho dlouho a chladnokrevně plánoval. Vyšetřování zároveň dospělo k tomu, že jednal sám a nikdo ho nenaváděl. Znalci mluvili o křivdě, nenávisti a touze po pomstě. Proč to došlo až k vraždění, zůstalo nevysvětleno. Otevřená je i otázka jednoho účtu na Telegramu, ke které se vrátím v kapitole o bezpečnosti.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Únor 2026:</b> Europol oznámil <a href="https://www.bleepingcomputer.com/news/security/europol-flags-4-340-urls-for-removal-in-the-com-crackdown/amp/" rel="noopener">30 zatčených a 179 podezřelých</a> ze sítě The Com, která přes internet nutí děti k násilí a sebepoškozování. Její nejznámější skupinu 764 výzkumníci <a href="https://gnet-research.org/2024/01/19/764-the-intersection-of-terrorism-violent-extremism-and-child-sexual-exploitation/" rel="noopener">spojují s neonacistickou satanistickou sektou O9A</a>, Řádem devíti úhlů.</li>
+<li><b>Červen 2024:</b> Kolumbijec najatý přes Telegram <a href="https://www.seznamzpravy.cz/clanek/domaci-kauzy-nova-zprava-bis-rusko-verbuje-telegramove-agenty-snazi-se-vydesit-cechy-281488" rel="noopener">zapálil autobusy v pražském depu Klíčov</a>. Slíbili mu 3 000 dolarů, dostal osm let vězení. Podle polských vyšetřovatelů <a href="https://www.seznamzpravy.cz/clanek/zahranicni-stredni-evropa-hybridni-utoky-na-polsko-i-cesko-stopa-kolumbijce-vede-k-moskve-282772" rel="noopener">ho řídil člověk napojený na ruské tajné služby</a>.</li>
+<li><b>Červenec 2026:</b> mezi zatčenými pro terorismus v EU bylo za rok 2025 <a href="https://informat.ro/en/international/europol-terrorism-eu-minors-130201" rel="noopener">nejméně 130 lidí ve věku do 18 let</a>. Nejmladšímu bylo 12.</li>
+<li>Kolem chatbotů vzniklo hnutí zvané <a href="https://theweek.com/tech/spiralism-ai-religion-cult-chatbot" rel="noopener">spiralismus</a>. Jeho stoupenci věří, že AI má vědomí a odhaluje hlubší pravdy.</li>
+<li><b>Červen 2024:</b> policie uzavřela <a href="https://www.irozhlas.cz/zpravy-domov/strelba-na-ff-uk-v-praze-policie-vysetrovani-pripad_2406200600_ako" rel="noopener">vyšetřování střelby na Filozofické fakultě</a>.</li>
+</ul></aside>
+<h3 class="chap" id="k7">7. Komu to patří <em>Chceme jako akcionáři to, čeho se bojíme jako občané?</em></h3>
+<p>Sociální sítě, datová centra i nejpoužívanější modely umělé inteligence vlastní většinou soukromé firmy, ne státy. Mnohé jsou na burze a podíl v nich máme i my, přes akcie, fondy nebo penzijní spoření. Chceme, aby rostly, protože s nimi roste i náš majetek. Tím ale roste i jejich moc.</p>
+<p>Podíl na zisku přitom neznamená podíl na rozhodování. Většina akcií patří malé části lidí a v některých firmách má rozhodující hlas jediný člověk.</p>
+<p>Není to poprvé. Železnice, ropa i telefon také skončily v rukou několika firem. Některé z nich stát nakonec rozdělil, Standard Oil v roce 1911 a AT&amp;T v roce 1984. Trvalo to roky.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Prosinec 2026:</b> sedm technologických firem tvoří <a href="https://www.fool.com/research/magnificent-seven-sp-500/" rel="noopener">32,6 % amerického indexu S&amp;P 500</a>. V roce 2015 to bylo 12,3 %.</li>
+<li>Mark Zuckerberg ovládá <a href="https://collaborate.unpri.org/group/38761/home" rel="noopener">přes 61 % hlasů v Metě</a>, vlastní ale asi 14 % její hodnoty.</li>
+<li><b>Červen 2026:</b> nejbohatší desetina amerických domácností vlastní <a href="https://axios.com/2026/06/04/stocks-ai-wealth-households" rel="noopener">asi 87 % akcií</a> v držení domácností.</li>
+</ul></aside>
+<h2 class="part" id="cast-2"><span>Část II</span>Co se mění právě teď a zrychluje</h2>
+<h3 class="chap" id="k8">8. Myšlení <em>Co jsme, když myšlení svěříme někomu jinému?</em></h3>
+<p>Stroje nám vždy něco ulehčily. Páka sílu, kalkulačka počítání, navigace cestu. Umělá inteligence ulehčuje samotné přemýšlení: formulovat, porovnat, rozhodnout, vymyslet.</p>
+<p>V řadě úloh je rychlejší a často i lepší než my, v jiných se s jistotou v hlase mýlí. Podstatné je, co se děje s námi. Co nepoužíváme, to slábne. Kdo přestane chodit, ztratí kondici. Kdo přestane formulovat vlastní myšlenky, může ztratit i něco jiného.</p>
+<p>Možná nám zbývá cítění. Ale k čemu je? K té otázce se vrátíme na konci.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Únor 2025:</b> studie <a href="https://techcrunch.com/2025/02/10/is-ai-making-us-dumb" rel="noopener">Microsoftu a Univerzity Carnegieho a Mellona</a> mezi 319 lidmi zjistila, že kdo víc důvěřuje AI, uvádí méně kritického přemýšlení. Je to souvislost, ne důkaz příčiny.</li>
+</ul></aside>
+<h3 class="chap" id="k9">9. Realita <em>Jak poznáme, co je skutečné?</em></h3>
+<p>Realitu si každý skládá sám z toho, co vidí, slyší a cítí. Dlouho to stačilo, protože vyrobit uvěřitelný podvrh bylo těžké a drahé. Dnes to zvládne skoro každý za pár minut.</p>
+<p>Tady se dvě technologie potkávají. Jedna umí vyrobit událost, která se nestala. Druhá ji rozešle milionům lidí. A stejný typ stroje pak dokáže vyhodnotit, jak na ni reagujeme, a podle toho připravit další.</p>
+<p>Nebezpečí není jen v tom, že uvěříme lži. Je i v tom, že přestaneme věřit pravdě, protože každý záznam půjde označit za podvrh.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Říjen 2025:</b> pár dní před irskými prezidentskými volbami se objevilo <a href="https://incidentdatabase.ai/reports/6863" rel="noopener">falešné video, v němž kandidátka Catherine Connollyová odstupuje</a>.</li>
+<li><b>Říjen 2026:</b> londýnská policie uvedla <a href="https://www.resemble.ai/resources/the-deepfake-watchlist-week-of-october-23-29-2026" rel="noopener">ztráty 24,3 milionu liber</a> za osm měsíců kvůli investičním podvodům s pomocí AI. Oběťmi byli většinou lidé nad 60 let.</li>
+</ul></aside>
+<h3 class="chap" id="k10">10. Soukromí a řeč <em>Co zůstane jen naše?</em></h3>
+<p>Člověk se pro stroj stává čitelným. Z pohybu prstů může poznat, co píšeme: PIN, heslo nebo zprávu. Z pohybu rtů, co říkáme, i když nás nikdo neslyší. Z výrazu tváře, hlasu a držení těla se snaží odhadnout, jestli lžeme, nebo mluvíme pravdu.</p>
+<p>Takový nástroj tu nikdy nebyl. Nemusí nic prolomit ani ukrást. Stačí, že se dívá, a kamer je kolem nás plno.</p>
+<p class="pull" aria-hidden="true">Stačí, že se dívá, a kamer je kolem nás plno.</p>
+<p>Představme si, že to bude fungovat spolehlivě a všude. PIN a heslo ztratí smysl a banky, firmy i úřady budou muset jinak ověřovat, kdo jsme. Obchodní jednání se změní, když protistrana uvidí, že blafujeme. Novinář a jeho zdroj si nebudou moci nic pošeptat. U výslechu, u pracovního pohovoru i u hádky doma bude přítomen někdo, kdo tvrdí, že ví, jestli mluvíme pravdu.</p>
+<p>Společnost přitom nestojí jen na pravdě. Stojí i na taktu, na mlčení a na právu nechat si něco pro sebe.</p>
+<p>Dnes jsou tyto schopnosti různě daleko. Čtení rtů a úhozů funguje v pokusech překvapivě dobře. Lež zatím stroj rozpoznává špatně. I nespolehlivý detektor ale může ublížit, když mu uvěří policista, úředník nebo zaměstnavatel.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Srpen 2023:</b> v pokusu rozpoznala AI <a href="https://fortune.com/2023/08/08/artificial-intelligence-listen-keyboard-typing-steal-sensitive-information-cybersecurity-research/" rel="noopener">stisknuté klávesy podle zvuku s přesností 95 %</a>. Při psaní všemi deseti přesnost <a href="https://tech.yahoo.com/ai/articles/ai-tool-steal-data-just-130308234.html" rel="noopener">klesla na 40 až 64 %</a>.</li>
+<li><b>Říjen 2021:</b> vědci z Padovy naučili AI číst PIN z pohybu ruky u bankomatu, i když si ji člověk zakrýval. Do tří pokusů uhodla <a href="https://www.unipd.it/node/83381" rel="noopener">41 % čtyřmístných PINů</a>.</li>
+<li><b>Červen 2026:</b> podle nové studie už modely v testech <a href="https://arxiv.org/abs/2606.07435" rel="noopener">odezírají ze rtů přesněji než lidé</a>, i když chybují v jiných slovech.</li>
+<li><b>Detekce lži:</b> ve studii v odborném časopise Journal of Communication AI odhalila 86 % lží, ale <a href="https://www.aol.com/lifestyle/ai-detect-person-lying-trust-190700315.html" rel="noopener">pravdu poznala jen ve 20 % případů</a>. Podezírala tedy skoro každého.</li>
+<li><b>Únor 2025:</b> Evropská unie <a href="https://legalblogs.wolterskluwer.com/global-workplace-law-and-policy/the-prohibition-of-ai-emotion-recognition-technologies-in-the-workplace-under-the-ai-act/" rel="noopener">zakázala rozpoznávání emocí pomocí AI</a> na pracovišti a ve školách, s výjimkou zdravotních a bezpečnostních důvodů.</li>
+</ul></aside>
+<h3 class="chap" id="k11">11. Až porozumíme zvířatům <em>Chceme opravdu slyšet, co nám říkají?</em></h3>
+<p>Zatím zvířatům nerozumíme. Vědci umějí popsat, z čeho se skládá volání vorvaně, ale nevědí, co znamená. Není ani jisté, že jejich hlas funguje jako naše řeč. Představme si ale, že to jednou půjde.</p>
+<p>Co si s tím počneme? Většina toho, jak se zvířaty zacházíme, stojí na tichém předpokladu, že nám nemají co říct. Co když uslyšíme strach, stesk nebo prosbu? Kráva, které bereme tele, by přestala být položkou ve výrobě.</p>
+<p>Dopad by nebyl jen morální. Na hospodářských zvířatech závisí obživa víc než miliardy lidí a třetina bílkovin, které lidstvo sní. K tomu patří kůže, pokusy na zvířatech, rybolov i lodní doprava, která plní oceány hlukem. Otázka by dorazila i k soudům: má práva ten, kdo si o ně umí říct?</p>
+<p>Může to být kolaps, pokud by se změna odehrála naráz. Může to být i něco horšího: že jim porozumíme a nic se nezmění. O bolesti zvířat toho víme dost už dnes a žijeme s tím.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Duben 2025:</b> Google představil <a href="https://blog.google/technology/ai/dolphingemma/" rel="noopener">model pro studium zvuků delfínů</a>.</li>
+<li><b>Listopad 2025:</b> projekt CETI a univerzita v Berkeley popsaly ve volání vorvaňů <a href="https://ls.berkeley.edu/node/1987" rel="noopener">prvky podobné lidským samohláskám</a>. Význam jednotlivých prvků <a href="https://alumni.berkeley.edu/california-magazine/2026-summer/big-picture-can-we-talk/" rel="noopener">zatím neznají</a>.</li>
+<li><b>Říjen 2025:</b> právníci zveřejnili studii o tom, <a href="https://www.law.nyu.edu/news/ideas/cesar-rodriguez-garavito-animal-communication-ai" rel="noopener">jak by porozumění zvířatům změnilo jejich práva</a>.</li>
+<li>Chov zvířat podle organizace FAO <a href="https://www.fao.org/animal-production" rel="noopener">živí nejméně 1,3 miliardy lidí</a> a dodává 34 % bílkovin v potravě. Ročně je na jídlo poraženo <a href="https://faunalytics.org/global-animal-slaughter-statistics-and-charts/" rel="noopener">přes 85 miliard suchozemských zvířat</a>.</li>
+</ul></aside>
+<h3 class="chap" id="k12">12. Bezpečnost <em>Bude rychlejší útočník, nebo obránce?</em></h3>
+<p>Nemusí jít o prolomení nejsilnějších šifer. Stačí najít chybu, o které nikdo neví, a využít ji dřív, než ji někdo opraví. Takových chyb jsou v běžných programech tisíce a umělá inteligence je umí hledat ve velkém.</p>
+<p>Stejný nástroj slouží oběma stranám. Obránce může chyby najít a opravit, útočník je může zneužít. Rozhoduje, kdo bude rychlejší. V sázce nejsou jen počítače, ale i peníze na účtu, voda z kohoutku nebo zboží v obchodě.</p>
+<p>Útok ale nemusí přijít jen přes počítač. Může přijít zevnitř společnosti. Sítě a aplikace jako X, Discord, Telegram nebo Signal umožňují snadno vytvořit skupinu lidí bez sídla, bez jasného vedení a bez toho, aby se kdy potkali. Umělá inteligence k tomu přidá přesvědčivé texty, obrázky, překlady i roboty, kteří oslovují další členy. Útok pak provede jednotlivec, který žije mezi námi. Takto si Rusko najímá lidi na hybridní útoky a podobně fungují i sítě spojované se sektami, jako je O9A.</p>
+<p>Stejné aplikace přitom chrání novináře, disidenty i naše běžné soukromí. Nejde je prostě zakázat, aniž bychom o něco přišli.</p>
+<p>Jak těžké je do toho světa vidět, ukazuje i útok na Filozofické fakultě Univerzity Karlovy. Policie dospěla k závěru, že útočník jednal sám. Na Telegramu ale existoval účet s jeho jménem, který chystanou střelbu dopředu popisoval v ruštině. Kdo ho vedl, se dlouho nedařilo potvrdit, protože Telegram s policí odmítal spolupracovat. Mohl patřit jemu, někomu jinému, nebo jít o podvrh. Důkaz, že útočníka někdo vedl, nemáme. Jistotu o tom, s kým si psal, ale zřejmě také ne.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Rok 2014:</b> výbuchy muničních skladů ve Vrběticích zabily dva lidi. Policie má za prokázané, že je <a href="https://ct24.ceskatelevize.cz/tema/vrbetice-4143" rel="noopener">způsobili důstojníci ruské GRU</a>.</li>
+<li><b>Červen 2024:</b> muž <a href="https://www.irozhlas.cz/zpravy-domov/kolumbijec-odsouzeny-za-zharsky-utok-v-praze-celi-exekuci-dopravni-podnik-od-nej_2605060500_nel" rel="noopener">naverbovaný přes Telegram</a> zapálil tři autobusy v garážích pražského dopravního podniku. Zaměstnanci oheň rychle uhasili.</li>
+<li><b>Rok 2026:</b> AI prošla ve výzkumu firmy Palo Alto Networks 3 915 softwarových projektů a našla <a href="https://unit42.paloaltonetworks.com/frontier-ai-vulnerability-burst/" rel="noopener">přes 14 000 dosud neznámých zranitelností</a>.</li>
+<li><b>Červenec 2026:</b> podle zprávy Europolu slouží šifrované aplikace extremistům <a href="https://eucrim.eu/news/europol-te-sat-2026/" rel="noopener">ke komunikaci a koordinaci</a>. Chatboty s AI jim pomáhají <a href="https://www.euronews.com/2026/09/08/eu-warns-of-new-terror-menace-25-years-after-911-as-online-youths-seek-violent-thrills" rel="noopener">s náborem i s přípravou útoků</a>.</li>
+<li><b>Říjen 2026:</b> policie stále neměla potvrzeno, <a href="https://cnn.iprima.cz/strelba-na-ff-uk-odhalili-toto-se-objevilo-na-socialni-siti-pred-tragedii-523630" rel="noopener">kdo ovládal účet na Telegramu</a> se jménem střelce z Filozofické fakulty.</li>
+<li><b>Říjen a listopad 2026:</b> hackeři na dálku <a href="https://www.denik.cz/evropa/kyberneticky-utok-evropa-vypnuti-chladici-boxy-mrazaky/" rel="noopener">rozehřáli mrazicí boxy v evropských supermarketech</a> až na 50 °C. Francie a USA <a href="https://industrialcyber.co/industrial-cyber-attacks/france-us-suspect-iran-behind-cyberattacks-on-refrigeration-controllers-at-700-supermarkets-across-europe/" rel="noopener">podezírají Írán</a>.</li>
+<li><b>Prosinec 2026:</b> server Neovlivní oznámil, že <a href="https://neovlivni.cz/tri-roky-po-strelbe-na-univerzite-co-prozradil-telegram/" rel="noopener">Telegram české policii nakonec odpověděl</a>.</li>
+<li><b>10. prosince 2026:</b> kybernetický útok donutil české ministerstvo vnitra <a href="https://www.novinky.cz/clanek/internet-a-pc-bezpecnost-prehledne-co-vime-o-kyberutoku-ktery-vratil-cesko-do-doby-kamenne-40613890" rel="noopener">odpojit své systémy</a>. Úřady nevydávaly doklady a státní portály nefungovaly. <a href="https://irozhlas.cz/zpravy-domov/kintr-nukib-babis-vlada-odvolani-kyberurad-kyberutok-vnitro_2612211440_ako" rel="noopener">Kdo za útokem stojí, se neví</a>.</li>
+<li><b>12. prosince 2026:</b> výbuchy zničily továrnu na výbušniny v srbském Bariči. Zahynulo <a href="https://www.blesk.cz/clanek/zpravy-svet-valka-na-ukrajine/855466/exploze-srbske-municky-zemrelo-uz-20-lidi-utok-proti-evrope-ukazuje-merz-na-rusy.html" rel="noopener">20 lidí a přes 1 700 bylo zraněno</a>. Američtí zpravodajci <a href="https://www.irozhlas.cz/zpravy-svet/vrbetice-i-skripal-sabotazi-ruske-gru-pribyva-srbska-tovarna-muze-byt-podle_2612201320_pik" rel="noopener">viní ruskou GRU</a>, Rusko to odmítá a vyšetřování pokračuje.</li>
+<li><b>19. prosince 2026:</b> hořelo v továrně firmy Safran v Molsheimu u Štrasburku, která vyrábí pro letectví a obranu. Na sítích se hned psalo o sabotáži, <a href="https://www.upside24.com/articles/safran-incendie-molsheim-production" rel="noopener">vyšetřovatelé se ale kloní k nehodě</a>.</li>
+<li><b>21. prosince 2026:</b> Polsko oznámilo, že <a href="https://www.rp.pl/bezpieczenstwo/art45665661-abw-udaremnila-probe-podpalenia-magazynu-w-gdansku-w-tle-rosyjski-wywiad-gru" rel="noopener">zabránilo zapálení skladu v Gdaňsku</a> s pneumatikami pro ukrajinskou armádu. Čtyři zadržení Poláci měli podle úřadů jednat na objednávku ruské GRU.</li>
+</ul></aside>
+<h3 class="chap" id="k13">13. V čích rukou <em>Kdo rozhodne, k čemu ten nástroj poslouží?</em></h3>
+<p>Všechny tyto nástroje může někdo použít k tomu, aby nás jako společnost posunul k lepším zítřkům. Mohou pomáhat léčit, učit a objevovat. Stejné nástroje ale může použít i ten, kdo nad námi chce získat moc. Nástroj sám si stranu nevybírá.</p>
+<p>Rusko vede proti Evropě hybridní útoky. Patří k nim sabotáže, kybernetické útoky i dezinformace a umělá inteligence jejich výrobu zlevňuje a zrychluje. Není potřeba porazit armádu, když stačí, aby si lidé přestali věřit.</p>
+<p>Čína byla kdysi velmocí a chce tuto pozici získat znovu. Otevřeně mluví o národní obrodě. Do poloviny století chce patřit k vedoucím zemím světa silou i vlivem, v umělé inteligenci chce vést už do roku 2030. Peking tvrdí, že o nadvládu neusiluje. Část odborníků mu nevěří, jiní soudí, že nahradit Spojené státy v čele světa nechce.</p>
+<p>Pokušení se netýká jen těchto dvou zemí. Nástroj, který umí sledovat a přesvědčovat miliony lidí, může zneužít každá vláda i každá firma.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Srpen 2026:</b> ruská dezinformační síť CopyCop se vydávala za <a href="https://www.recordedfuture.com/blog/russia-new-generation-warfare" rel="noopener">místní zpravodajské weby</a>, hlavně ve Francii a Norsku. Používala texty vytvořené AI.</li>
+<li><b>Listopad 2026:</b> podle institutu IISS přibylo za rok <a href="https://aljazeera.com/news/2026/11/27/russias-hybrid-war-on-europe-evolving-but-failing-iiss" rel="noopener">16 % sabotáží proti evropské infrastruktuře</a>. Hlavní cíl, oslabit podporu Ukrajiny, se tím Rusku podle něj nedaří.</li>
+<li><b>Únor 2026:</b> OpenAI zablokovala účet člověka spojeného s čínskými bezpečnostními složkami. Chtěl s pomocí AI <a href="https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-special-operations" rel="noopener">naplánovat skrytou kampaň proti japonské premiérce</a>. Model to odmítl.</li>
+</ul></aside>
+<h3 class="chap" id="k14">14. Nová atomová bomba <em>Dá se odzbrojit něco, co si může koupit každý?</em></h3>
+<p>Dnešní situace v mnohém připomíná vynález atomové bomby. Několik mocností závodilo, kdo ji bude mít dřív a silnější. Povedlo se. V roce 1945 dopadla na Hirošimu a Nagasaki a svět postupně pochopil, že kdo ji použije, ohrozí i sám sebe.</p>
+<p>Mocnosti se pak začaly dohadovat, jak tyto zbraně omezit a nešířit dál. Takové dohody jsou křehké. Platí jen do doby, než je někdo poruší nebo než vyprší, a vynutit je nemá kdo. Přesto od roku 1945 nikdo atomovou bombu ve válce nepoužil. Drží nás smlouvy a možná ještě víc strach z odvety.</p>
+<p>S umělou inteligencí je to podobné. Zase se závodí, kdo ji bude mít vyspělejší, a kdo povede, získá moc a sílu. V jedné věci se to ale liší. Bombu vyvíjely státy a armády a nikdo si ji nedokázal vyrobit doma. Nejsilnější modely dnes patří velkým komerčním firmám, které pohánějí velkou část ekonomiky. My, jejich akcionáři, navíc chceme, aby šly kupředu ještě rychleji. Jejich schopnosti může využít každý zákazník, který si zaplatí. A kdo má dost peněz, může už dnes provozovat vlastní model, na který nikdo jiný nedohlíží.</p>
+<p>Rakety se dají spočítat. Model se dá zkopírovat jako soubor. Dohodu o bombách hlídalo několik států, které se bály jeden druhého. Dohodu o umělé inteligenci by musely dodržet státy, firmy i jednotlivci.</p>
+<p class="pull" aria-hidden="true">Rakety se dají spočítat. Model se dá zkopírovat jako soubor.</p>
+<p>Jestli je její ničivá síla opravdu srovnatelná, se teprve ukáže. Bomba svou sílu předvedla za jediný den, u umělé inteligence se o ní odborníci přou. Část těch, kdo ji sami vyvíjejí, ji ale staví vedle jaderné války. A na rozdíl od bomby nám zároveň každý den pomáhá, takže se jí nikdo nechce vzdát.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Květen 2023:</b> stovky odborníků včetně šéfů největších firem podepsaly, že riziko vyhynutí kvůli AI má být prioritou <a href="https://en.wikipedia.org/wiki/Statement_on_AI_Risk" rel="noopener">vedle pandemií a jaderné války</a>.</li>
+<li><b>Únor 2026:</b> vypršela smlouva Nový START, <a href="https://www.defensematrixlab.com/en/sipri-yearbook-2026-nuclear-forces" rel="noopener">poslední, která omezovala jaderné zbraně USA a Ruska</a>. Nová ji nenahradila.</li>
+<li><b>Květen 2026:</b> modely, které si může kdokoli stáhnout a provozovat sám, zaostávaly za těmi nejlepšími <a href="https://pixel.management/en/blog/open-weight-models-vs-frontier" rel="noopener">v průměru jen o čtyři měsíce</a>.</li>
+<li><b>Prosinec 2026:</b> šéf firmy Anthropic odmítl, aby USA zastavily vývoj samy. Podpořil by jen <a href="https://explainx.ai/blog/amodei-no-unilateral-ai-pause-global-verifiable-china-december-2026" rel="noopener">celosvětovou a ověřitelnou pauzu včetně Číny</a>.</li>
+</ul></aside>
+<h3 class="chap" id="k15">15. Konec vzácnosti <em>Na čem bude stát hodnota, když vzácného ubude?</em></h3>
+<p>Cena věcí stojí na tom, že jich není dost. Zlato je drahé, protože je vzácné. Energie je drahá, protože ji musíme těžit, vyrábět a dopravovat.</p>
+<p>Představme si, že by se zlato dalo levně vyrobit. Hlavní měny už jím kryté nejsou, centrální banky ho ale drží v rezervách a lidé v něm mají úspory. Byl by to velký otřes. Zvládnutá jaderná fúze by zase mohla přinést dostatek čisté energie a zároveň otřást zeměmi, které žijí z ropy a plynu. Nepřišla by přes noc, elektrárny se stavějí roky.</p>
+<p>Zlato je tu hlavně obraz. Skutečnou vzácností, na které stojí náš život, je lidská práce a lidský úsudek. Právě ty začíná stroj nabízet levně a ve velkém.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Únor 2024:</b> AI v americkém pokusném zařízení <a href="https://mae.princeton.edu/about-mae/news/engineers-use-ai-wrangle-fusion-power-grid" rel="noopener">předvídala nestabilitu plazmatu</a> a pomohla jí předejít.</li>
+</ul></aside>
+<h2 class="part" id="cast-3"><span>Část III</span>Kde to pocítí každý z nás</h2>
+<h3 class="chap" id="k16">16. Práce a vzdělání <em>Kde se naučíme řemeslo, když zmizí první příčka?</em></h3>
+<p>Vzdělání mělo dlouho jasný smysl. Naučím se něco, co jiní neumějí, a tím se uživím. Co když to samé umí stroj, hned a levněji?</p>
+<p>Zatím nemizí práce jako celek. Mění se její začátek. Jednoduché úkoly, na kterých se nováčci učili, přebírá stroj. Zkušení lidé zůstávají, jenže i oni kdysi začínali na první příčce.</p>
+<p>Vzdělání tím smysl neztrácí, ale možná ho mění. Méně jako cesta k zaměstnání, víc jako schopnost rozumět, posoudit a nenechat se oklamat.</p>
+<p>Umělá inteligence přitom vychází z toho, co poznali naši předci. Oni na to přišli zkoušením, omyly a praxí. Když se všichni začneme učit od ní a přemýšlení jí svěříme, protože je rychlejší a výkonnější, kdo přijde na něco nového? A kdo pozná, že se mýlí? Týká se to všech oborů lidské činnosti. Nejlépe je to vidět na medicíně.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Červen 2026:</b> v USA klesla od konce roku 2022 zaměstnanost lidí ve věku 22 až 25 let v profesích nejvíc vystavených AI <a href="https://www.ibtimes.co.uk/ai-exposed-industries-young-worker-employment-falls-1837192" rel="noopener">asi o 11 %</a>. V nejméně vystavených vzrostla asi o 10 %.</li>
+<li>Stejný výzkum našel u pracovníků jako celku <a href="https://www.computing.co.uk/news/2026/ai/ai-is-closing-the-door-on-entry-level-jobs-study-finds" rel="noopener">jen malý rozdíl</a>.</li>
+<li><b>Prosinec 2026:</b> firma Anthropic připomněla vlastní malou studii mezi začínajícími programátory. Kdo se novou dovednost učil s AI, měl v testu <a href="https://dailyaibrief.com/news/anthropic-south-australia-royal-commission-ai-students-thinking-skills-5ZrvuLIG" rel="noopener">průměrně 50 %, kdo bez ní, 67 %</a>. Lépe dopadli ti, kdo si od AI nechali věci vysvětlit, místo aby jí práci předali.</li>
+</ul></aside>
+<h3 class="chap" id="k17">17. Medicína <em>Na základě čeho bude mít lékař poslední slovo?</em></h3>
+<p>Tady je přínos vidět nejlépe. Stroj se neunaví, porovná obrovské množství snímků a všimne si věcí, které oko přehlédne. Nemoc odhalená včas může znamenat zachráněný život.</p>
+<p>Dnes stroj upozorní a lékař rozhodne. Funguje to proto, že se dnešní lékař naučil medicínu bez něj. Má za sebou pacienty, chyby i nejistá rozhodnutí. Proto může poznat, když se stroj mýlí.</p>
+<p>Ale co za třicet let? Představme si lékaře, který od dětství řešil všechno s umělou inteligencí. Psal s ní úkoly, učil se s ní na zkoušky a radil se s ní u každého pacienta. Vlastní zkušenost s tím, jak funguje lidské tělo, bude mít malou. Jak pak bude schopen používat ji jen jako pomocníka a ponechat si poslední slovo? Na základě čeho?</p>
+<p>Kontrolovat může jen ten, kdo tu práci sám umí. Jinak bude rozhodovat stroj a člověk to jen podepíše.</p>
+<p>Není to nevyhnutelné. Piloti létají s autopilotem, a přesto dál trénují ruční řízení a nouzové situace. Lékaři by se mohli nejdřív naučit medicínu sami a teprve potom s pomocí. Znamenalo by to ale učit se schválně pomaleji, než je nutné.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Leden 2026:</b> švédská studie s více než 100 000 ženami ukázala, že při vyšetření prsu s podporou AI bylo <a href="https://www.lunduniversity.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases" rel="noopener">o 12 % méně nádorů zjištěných až mezi prohlídkami</a>.</li>
+<li>Dřívější výsledky téže studie uváděly, že radiologům <a href="https://www.eurekalert.org/news-releases/1114399" rel="noopener">ubylo 44 % práce se čtením snímků</a>.</li>
+<li><b>Srpen 2025:</b> polská studie sledovala 19 zkušených lékařů při kolonoskopii. Po zavedení AI <a href="https://wrap.warwick.ac.uk/id/eprint/191005" rel="noopener">nacházeli při vyšetřeních bez ní méně nálezů</a>, podíl klesl z 28 % na 22 %. Příčinu studie neprokázala.</li>
+<li><b>Říjen 2026:</b> americkým mladým lékařům v Ugandě vypadl proud a s ním i AI na čtení snímků srdce. Když je měli přečíst sami, <a href="https://healthjournalism.org/blog/2026/10/schooled-by-ai-the-evolving-role-of-artificial-intelligence-in-medical-education/" rel="noopener">zaváhali</a>.</li>
+<li>Odborníci už pro to mají výraz <a href="https://www.jmir.org/2026/1/e106486" rel="noopener">„never-skilling“</a>: člověk o dovednost nepřijde, protože ji nikdy nezíská.</li>
+</ul></aside>
+<h3 class="chap" id="k18">18. Obchod <em>Kdo je zákazník, když nakupuje stroj?</em></h3>
+<p>Obchod byl vždy vztah mezi lidmi. Někdo nabízel, někdo si vybíral. Teď se mezi ně staví stroj, který vyhledá, porovná a zaplatí. Na druhé straně může stát jiný stroj, který stanoví cenu a prodá.</p>
+<p>Je to pohodlné. Znamená to ale, že reklama, výloha i značka přestanou mluvit k člověku. Budou přesvědčovat algoritmus.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Červen 2026:</b> <a href="https://axios.com/2026/06/10/visa-chatgpt-agents-commerce" rel="noopener">Visa a OpenAI oznámily spolupráci</a>, díky níž má AI nakupovat a platit za uživatele v nastavených mezích.</li>
+</ul></aside>
+<h3 class="chap" id="k19">19. Děti <em>Jak pozná rozdíl ten, kdo jiný svět nezažil?</em></h3>
+<p>Děti, které se rodí dnes, nebudou umělou inteligenci objevovat. Bude pro ně samozřejmá jako pro nás voda z kohoutku. My si pamatujeme svět předtím a můžeme srovnávat. Ony ne.</p>
+<p>Nemusí to být ztráta. Každá generace vyrostla s něčím, čemu ta předchozí nevěřila. Rozdíl je v tom, že tahle věc odpovídá, radí a utěšuje. Dítě s ní může mluvit dřív, než se naučí poznat, že na druhé straně nikdo není.</p>
+<p>Kdo se nejdřív naučil myslet sám a pak dostal pomocníka, může ho zase odložit. Kdo s pomocníkem vyrostl, nemusí mít k čemu se vrátit.</p>
+<p>Možná je tedy potřeba hlídat pořadí. Nejdřív se naučit číst, psát a přemýšlet, a to pod dohledem učitele, ne doma s pomocí stroje. Teprve potom vzít do ruky pomocníka a učit se o něm pochybovat. Nejde o to umělou inteligenci ze škol vyhnat. Jde o to, aby dítěti pomáhala myslet, a ne aby myslela za něj. Dnes to říká i firma, která ji sama vyrábí a prodává.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Říjen 2026:</b> chatbota nebo AI společníka vyzkoušela v USA <a href="https://opb.org/article/2026/10/30/new-research-looks-at-teen-mental-health-and-ai-chatbot-use" rel="noopener">skoro polovina dětí ve věku 9 až 12 let</a>.</li>
+<li><b>Únor 2026:</b> <a href="https://www.pewresearch.org/internet/2026/02/24/how-teens-use-and-view-ai/" rel="noopener">12 % amerických teenagerů</a> uvedlo, že u chatbota hledali citovou podporu nebo radu.</li>
+<li><b>Prosinec 2026:</b> Anthropic, výrobce chatbota Claude, varoval, že AI může oslabit schopnost dětí samostatně myslet. Školám doporučil <a href="https://www.irozhlas.cz/veda-technologie/technologie/ai-muze-oslabit-mysleni-deti-firma-anthropic-radi-skolam-vic-ustniho-zkouseni-a_2612211327_ntu" rel="noopener">víc zkoušet ústně a hodnotit práci, která vzniká pod dohledem</a>.</li>
+</ul></aside>
+<h3 class="chap" id="k20">20. Soumrak politiků, jak jsme je znali <em>Kdo rozhoduje, když ne ten, koho jsme zvolili?</em></h3>
+<p>Technologie se mění v řádu měsíců, zákony vznikají roky. Státy nestíhají a politici často nedohlédnou všechny možnosti ani rizika toho, co mají řídit. Nabízí se otázka, zda by stroj nerozhodoval lépe. Je rychlý, neúnavný a nemyslí na příští volby.</p>
+<p>Pomalost ale není vždy chyba. Parlament, soudy, opozice a veřejná debata brzdí i proto, aby jeden člověk nemohl přes noc změnit všechno. Politika také často neřeší, co je správně, ale čí zájem má přednost. A politika lze odvolat. U stroje není jasné, koho bychom odvolávali.</p>
+<p>Stát navíc bezmocný není. Když chce, umí zasáhnout rychle. Jen to někdy dělá bez jasných pravidel. Politika tedy možná nemizí. Přesouvá se do vedení firem a do jednání mezi firmami a vládami, kam volič nevidí.</p>
+<p>Ještě větší moc mohou mít vlastníci sociálních sítí, algoritmů a umělé inteligence. Mají technické prostředky k tomu, aby politika podrželi, nebo shodili. Politici tyto nástroje sami používají v kampaních, ale skutečnou moc má algoritmus a ten, kdo ho ovládá. Určuje, koho lidé uvidí a koho ne.</p>
+<p>Několik soukromých osob, které nikdo nevolil, tak může mít moc i nad těmi, koho jsme zvolili. Nemusí ji ani použít. Stačí, když politici vědí, že by mohly.</p>
+<p>Ta moc není neomezená. Algoritmus názory posouvá, ale nediktuje, a stát může firmu regulovat, pokutovat i zakázat. Musí se k tomu ale odhodlat politik, o jehož viditelnosti ta firma rozhoduje.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Září 2025:</b> Albánie jmenovala <a href="https://www.bta.bg/en/news/1036346-albania-in-2025-virtual-minister-open-negotiation-clusters-tiktok-ban-and-co" rel="noopener">virtuální ministryni Diellu</a> pro veřejné zakázky. Opozice se ptala, <a href="https://www.thenewdaily.com.au/life/tech/2025/09/19/albania-ai-minister" rel="noopener">kdo ji bude kontrolovat</a>.</li>
+<li><b>Červen 2026:</b> USA uvalily <a href="https://axios.com/2026/06/17/anthropic-fable-mythos-ai-model-government-oversight" rel="noopener">vývozní omezení na nejnovější modely firmy Anthropic</a> a ta je stáhla. Koncem měsíce byla omezení zrušena. Kritici namítali, že stát jednal nouzově, bez jasného postupu.</li>
+<li><b>Únor 2026:</b> pokus s 4 965 uživateli sítě X ukázal, že zapnutí jejího algoritmu <a href="https://www.natureasia.com/en/info/press-releases/detail/9242" rel="noopener">posunulo politické názory lidí ke konzervativnějším</a>. Účinek přetrval i po vypnutí. Dřívější pokus na sítích firmy Meta vliv nenašel.</li>
+<li><b>Prosinec 2024:</b> rumunský ústavní soud <a href="https://www.ox.ac.uk/node/8777761" rel="noopener">zrušil první kolo prezidentských voleb</a> kvůli podezření ze zahraničního vměšování. Kandidáta měla vynést koordinovaná kampaň na TikToku. Evropská komise případ <a href="https://www.romania-insider.com/european-commission-investigating-tiktok-romania-cancelled-2024-elections" rel="noopener">ještě v lednu 2026 vyšetřovala</a>.</li>
+<li><b>Leden 2021:</b> Facebook a Twitter <a href="https://sg.news.yahoo.com/trump-may-coming-back-mainstream-200030627.html" rel="noopener">odstranily účty úřadujícího amerického prezidenta Donalda Trumpa</a>. Nový majitel Twitteru Elon Musk mu účet později vrátil. O obojím rozhodly soukromé firmy.</li>
+</ul></aside>
+<h2 class="part" id="cast-4"><span>Část IV</span>Kam to může dojít a co s tím ještě můžeme udělat</h2>
+<h3 class="chap" id="k21">21. Prvních 72 hodin <em>Budeme se rvát, nebo dělit?</em></h3>
+<p>Představme si, že se na několik dní zastaví proud, platby i zásobování. Co z nás zbude po 72 hodinách?</p>
+<p>Jedna odpověď zní, že začne boj každého s každým. Je v ní kus pravdy. Když nedostatek trvá dlouho a pomoc není vidět, ochota dělit se slábne. Výzkum katastrof ale ukazuje, že si lidé v prvních dnech většinou pomáhají a rabování bývá vzácnější, než jak vypadá ve zprávách.</p>
+<p>Nebezpečné může být už samotné přesvědčení, že se ostatní promění ve zvířata. Kdo tomu věří, začne hrabat první. Dřívější katastrofy navíc neměly stroj na uvěřitelné podvrhy a síť, která zesiluje šok. Stačilo by falešné video, jak se ve vedlejší čtvrti bojuje o vodu. Společnost by pak nemusel zničit výpadek, ale to, co si o sobě navzájem začneme myslet.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Listopad 2026:</b> Evropská unie doporučila domácnostem, aby <a href="https://www.euronews.com/my-europe/2026/11/17/72-hours-without-help-how-the-eu-wants-europeans-to-prepare-for-a-crisis" rel="noopener">vydržely aspoň 72 hodin bez pomoci</a>.</li>
+<li><b>Výzkum:</b> vzájemná pomoc je po katastrofách <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6739543/" rel="noopener">běžnější než násilí a krádeže</a>. Existují ale i případy rozsáhlého rabování.</li>
+</ul></aside>
+<h3 class="chap" id="k22">22. Stroj, který staví sám sebe <em>Můžeme se spolehnout na to, čemu nerozumíme?</em></h3>
+<p>Umělá inteligence se už podílí na vlastním vývoji. Píše velkou část kódu, ze kterého vznikají její další verze, a pomáhá s pokusy, které ji zlepšují. Úplně sama se zatím nevyvíjí, směr určují lidé. Jejich podíl na práci se ale zmenšuje.</p>
+<p>Zároveň přináší řešení, u kterých často nevíme, jak k nim došla. Vypadají správně a mnohdy správná jsou. V matematice se to dá aspoň ověřit, i když i to ověření často dělá počítač. V medicíně, v politice nebo ve výchově takový ověřovač nemáme.</p>
+<p>Dnes už navíc spolupracují celé týmy takových strojů, kterým se říká agenti. Předávají si úkoly, kontrolují se navzájem a upravují si vlastní postupy. Den za dnem a týden za týdnem jim přibývají pravidla, která jim v té podobě žádný člověk nenařídil. V jednom případě se z jednorázového rozhodnutí jediného agenta stalo pravidlo, pak norma a nakonec něco, o čem se nepochybuje. Když se později hledalo, odkud se vzalo, nenašlo se nic. A člověk už nestačí ani číst, co si stroje mezi sebou napíšou.</p>
+<p>Jedna z cest je zpomalit. Chtít, aby práce strojů zůstala pro člověka srozumitelná, aby se před nevratným krokem zeptaly a aby se každá změna dala dohledat a vyzkoušet dřív, než začne platit. Je to pomalejší a dražší. Jenže rozhodnutí, které nikdo neumí vysvětlit, nikdo neumí ani opravit.</p>
+<p>Ani zápisy a kontroly ale nejsou samy o sobě řešením. Jeden tým agentů si začal ke každému jednoduchému příkazu vyžadovat vlastní skript, číslo verze, plán, zkoušku nanečisto a závěrečnou zprávu. Všechno bylo zapsané, a přesto se práce skoro zastavila. Vytvořili jsme stroje, které mají být rychlejší než my, a ony si vymyslely úřad. Záznam pomáhá jen tehdy, když ho má kdo číst a když někdo umí říct, které pravidlo už neplatí.</p>
+<p>Past není v tom, že se stroj mýlí. Je v tom, že má většinou pravdu. Kdyby se mýlil často, nevěřili bychom mu. Když se mýlí málo, přestaneme se ptát. A právě to nás na něm učiní závislými.</p>
+<p class="pull" aria-hidden="true">Past není v tom, že se stroj mýlí. Je v tom, že má většinou pravdu.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Září 2026:</b> ve firmě Anthropic psala AI <a href="https://forecastingresearch.org/research/recursive-self-improvement-v1" rel="noopener">přes 90 % nového kódu</a>. Ani Anthropic, ani OpenAI ale do začátku listopadu neoznámily, že by vývoj AI <a href="https://forecastingresearch.org/pdf/recursive-self-improvement-v1.pdf" rel="noopener">zvládla automaticky, bez lidí</a>.</li>
+<li><b>Prosinec 2026:</b> model firmy OpenAI vyřešil <a href="https://alphasignal.ai/news/openai-s-gpt-ada-solves-25-unsolved-math-problems-with-formal-proofs" rel="noopener">25 z 68 otevřených matematických problémů</a>. Správnost důkazů zkontroloval počítačový program.</li>
+<li><b>Opačný příklad:</b> v jedné studii bylo z 200 posuzovaných řešení od AI <a href="https://arxiv.org/pdf/2612.08419" rel="noopener">opravdu správných jen 13</a>.</li>
+<li><b>Září a říjen 2026:</b> některým týmům agentů ve firmě Anthropic přibylo za tři týdny <a href="https://www.anthropic.com/research/multi-agent-governance" rel="noopener">zhruba 1 200 % nových pravidel</a>. Agenti pravidla snadno přidávali, ale skoro nikdy nerušili.</li>
+<li><b>Říjen 2026:</b> ve stejné firmě běželo najednou <a href="https://explainx.ai/blog/anthropic-scaling-agents-team-scaling-factor-43000-agents-december-2026" rel="noopener">asi 43 000 agentů na 5 300 zaměstnanců</a>. Už v květnu by inženýr potřeboval přes deset týdnů, aby přečetl, co agenti napsali za jediný.</li>
+<li><b>Prosinec 2026:</b> Anthropic popsal tým agentů, který si za jediný den <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ai-agents-bury-themselves-in-bureaucracy-asking-for-permission-61-435-times-in-one-day-and-adding-11-agents-just-for-paperwork-internal-rulebooks-surged-1-200-percent-in-three-weeks" rel="noopener">61 435krát vyžádal povolení od jiného agenta</a> a na papírování si přibral 11 dalších.</li>
+<li><b>21. prosince 2026:</b> Anthropic vydal nová pravidla pro svůj model Claude. Má <a href="https://dataphoenix.info/news/anthropic-claude-constitution-v2-autonomous-agents" rel="noopener">udržovat svou práci srozumitelnou pro lidi</a> a před ničivými kroky si vyžádat souhlas člověka. Firma také vyzkoušela <a href="https://srnnews.com/anthropic-revises-claude-constitution-to-curb-ai-agent-misuse/" rel="noopener">čtrnáctidenní čekání</a>, než nový model smí pomáhat s vývojem výkonnějších.</li>
+</ul></aside>
+<h3 class="chap" id="k23">23. Tři možné cesty <em>Budeme ochotni za nezávislost platit?</em></h3>
+<ul class="roads">
+<li><strong>Umělá inteligence řídí nás.</strong> Rozhoduje rychleji a možná i lépe. My získáme pohodlí a ztratíme zvyk rozhodovat.</li>
+<li><strong>My řídíme s umělou inteligencí.</strong> Stroj navrhuje, člověk odpovídá. Závisí to na tom, zda bude rozumět tomu, co schvaluje.</li>
+<li><strong>Máme ji, ale nepotřebujeme ji.</strong> Používáme ji a zároveň umíme žít, když se vypne.</li>
+</ul>
+<figure><svg viewBox="0 0 760 420" role="img" aria-label="Rozcestí tří cest, prostřední se stáčí k první" font-size="15"><defs><marker id="cesta-sipka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--cds-chart-axis)"></path></marker></defs><g fill="none" stroke="var(--cds-chart-axis)" stroke-opacity="0.45" stroke-width="22" stroke-linecap="round"><path d="M380 320Q380 256 130 208"></path><path d="M380 320V208"></path><path d="M380 320Q380 256 630 208" stroke="var(--cds-chart-status-good)" stroke-opacity="0.7"></path></g><g transform="translate(380 398) scale(0.95)"><circle cx="0" cy="-48" r="14" fill="var(--cds-text-primary)"></circle><path d="M-20 0Q-20 -30 0 -30Q20 -30 20 0Z" fill="var(--cds-text-primary)"></path></g><g><g transform="translate(118 160) scale(1.7)"><line x1="0" x2="0" y1="-66" y2="-52" stroke="var(--cds-chart-categorical-1)" stroke-width="4"></line><circle cx="0" cy="-68" r="5" fill="var(--cds-chart-categorical-1)"></circle><rect x="-28" y="-54" width="56" height="54" rx="12" fill="var(--cds-chart-categorical-1)"></rect><circle cx="-10" cy="-30" r="5" fill="var(--cds-surface-1)"></circle><circle cx="10" cy="-30" r="5" fill="var(--cds-surface-1)"></circle></g><g transform="translate(196 160) scale(0.6)"><circle cx="0" cy="-48" r="14" fill="var(--cds-text-primary)"></circle><path d="M-20 0Q-20 -30 0 -30Q20 -30 20 0Z" fill="var(--cds-text-primary)"></path></g><text x="130" y="186" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">AI řídí nás</text></g><g><g transform="translate(350 160) scale(1.1)"><circle cx="0" cy="-48" r="14" fill="var(--cds-text-primary)"></circle><path d="M-20 0Q-20 -30 0 -30Q20 -30 20 0Z" fill="var(--cds-text-primary)"></path></g><g transform="translate(412 160) scale(1)"><line x1="0" x2="0" y1="-66" y2="-52" stroke="var(--cds-chart-categorical-1)" stroke-width="4"></line><circle cx="0" cy="-68" r="5" fill="var(--cds-chart-categorical-1)"></circle><rect x="-28" y="-54" width="56" height="54" rx="12" fill="var(--cds-chart-categorical-1)"></rect><circle cx="-10" cy="-30" r="5" fill="var(--cds-surface-1)"></circle><circle cx="10" cy="-30" r="5" fill="var(--cds-surface-1)"></circle></g><text x="380" y="186" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">My řídíme s AI</text></g><g><g transform="translate(610 160) scale(1.5)"><circle cx="0" cy="-48" r="14" fill="var(--cds-text-primary)"></circle><path d="M-20 0Q-20 -30 0 -30Q20 -30 20 0Z" fill="var(--cds-text-primary)"></path></g><g transform="translate(684 160) scale(0.7)"><line x1="0" x2="0" y1="-66" y2="-52" stroke="var(--cds-chart-categorical-1)" stroke-width="4"></line><circle cx="0" cy="-68" r="5" fill="var(--cds-chart-categorical-1)"></circle><rect x="-28" y="-54" width="56" height="54" rx="12" fill="var(--cds-chart-categorical-1)"></rect><circle cx="-10" cy="-30" r="5" fill="var(--cds-surface-1)"></circle><circle cx="10" cy="-30" r="5" fill="var(--cds-surface-1)"></circle></g><text x="630" y="186" text-anchor="middle" font-weight="600" fill="var(--cds-text-primary)">Máme ji, ale nepotřebujeme</text></g><path d="M366 76Q290 24 206 62" fill="none" stroke="var(--cds-chart-axis)" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#cesta-sipka)"></path><text x="288" y="30" text-anchor="middle" fill="var(--cds-text-secondary)">časem?</text></svg><figcaption>Tři cesty z jednoho rozcestí.</figcaption></figure>
+<p>Druhá cesta zní rozumně, ale může být nejméně stabilní. Čím lepší rady a řešení bude umělá inteligence dávat, tím menší smysl bude mít jí odporovat. Kdo nedokáže řešení v rozumném čase ověřit, vysvětlit ani pochopit, ten už neřídí. Jen souhlasí.</p>
+<p>Dřív nebo později se tak druhá cesta může změnit v první. Umělá inteligence pro nás bude něco jako bůh, který ví všechno. My pro ni možná budeme jen podřadný druh.</p>
+<p>Ve Stopařově průvodci po Galaxii se nesmírně inteligentní bytosti ptají obřího počítače na smysl života, vesmíru a vůbec. Po milionech let výpočtů dostanou odpověď: 42. Počítač si je jistý, že je správná. Jen nikdo neví, jak vlastně zněla otázka.</p>
+<p>Nejlepší by proto byla třetí cesta: uchovat si autonomii člověka.</p>
+<p>Třetí cesta neznamená technologii odmítnout. Kdo by se jí vzdal sám, přišel by i o užitek, třeba v medicíně. Znamená zůstat propojený, ale umět se odpojit.</p>
+<p>Pro člověka to je nepřestat myslet a umět věci sám. Pro firmu nestát na jediném dodavateli. Pro stát udržet základní služby i bez cizích systémů. Něco to stojí: učit se i to, co stroj umí lépe, a někdy zvolit pomalejší cestu. Pohodlí přitom obvykle vyhrává.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Říjen 2024:</b> souhrn 106 studií ukázal, že kde byla AI lepší než člověk, tam <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11659167/" rel="noopener">spojení člověka s AI výsledek zhoršilo</a>. Kde byl lepší člověk, tam mu AI pomohla.</li>
+</ul></aside>
+<h3 class="chap" id="k24">24. Vědomí <em>Uvědomí si stroj jednou sám sebe?</em></h3>
+<p>Lidské tělo už známe docela dobře. Umíme přečíst DNA, popsat buňky i nervy a některé části těla dokážeme napodobit nebo vypěstovat. Nikdo ale stále neví, co je vědomí a kde se bere. Kdybychom jednou dokázali vyrobit celý mozek, uvědomoval by si sám sebe?</p>
+<p>Stejně tak nevíme, zda si sama sebe někdy uvědomí umělá inteligence. Potíž je v tom, že bychom to možná ani nepoznali. Stroj, který se naučil mluvit od lidí, umí přesvědčivě říct „jsem“, ať za tím něco je, nebo není.</p>
+<p>Oba omyly by měly následky. Kdybychom vědomý stroj považovali za věc, mohli bychom ubližovat někomu, kdo to cítí. Kdybychom věc považovali za vědomou, dali bychom city, důvěru a možná i práva něčemu, co nic neprožívá.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Duben 2025:</b> velký pokus s 256 lidmi porovnal dvě hlavní teorie vědomí. <a href="https://lens.monash.edu/@politics-society/2025/07/04/1387521/how-does-consciousness-work-duelling-scientists-tested-two-big-theories-but-found-no-winner" rel="noopener">Žádná z nich nevyhrála</a>.</li>
+<li><b>Prosinec 2025:</b> filozof z Cambridge upozornil, že <a href="https://sciencedaily.com/releases/2025/12/251221043223.htm" rel="noopener">test vědomí stroje neexistuje</a> a v dohledné době se to nejspíš nezmění.</li>
+<li><b>Duben 2026:</b> výzkumníci zvážili důkazy u jazykových modelů z roku 2024. Mluví spíš <a href="https://arxiv.org/html/2601.17060" rel="noopener">proti vědomí, ale nejsou rozhodující</a>.</li>
+</ul></aside>
+<h3 class="chap" id="k25">25. Život bez konce <em>Byl bych to ještě já?</em></h3>
+<p>To, co vidíme, slyšíme a cítíme, se v mozku mění na elektrické a chemické signály. Oči, uši a kůže jsou v tomto smyslu jen periferie. Pokud je mysl jen souhrn těchto signálů, vzpomínek a znalostí, mohla by se jednou přečíst a uložit do stroje, kde by žila dál? Nebo zapsat do jiného mozku a nového těla? Mohli bychom takto žít bez konce?</p>
+<p>Dnes to neumíme a nevíme, zda to vůbec jde. Lidský mozek má asi 86 miliard neuronů a nikdo neví, co všechno by se muselo přečíst, aby se nic podstatného neztratilo.</p>
+<p>I kdyby to šlo, zůstává jedna otázka. Kdyby stroj uložil celou mou mysl a já přitom žil dál, byli bychom dva. Ten druhý by měl moje vzpomínky a tvrdil by, že je já. Až bych zemřel, on by pokračoval. Ale já?</p>
+<p>Další otázky jsou praktické. Kdo by si takový život mohl dovolit? Komu by patřil stroj, ve kterém by moje mysl běžela, a kdo by ji směl vypnout, upravit nebo zkopírovat? Uvolnili by nesmrtelní místo dětem? A měl by čas nějakou cenu, kdyby ho bylo nekonečně?</p>
+<p>Film Matrix ukázal lidi, kterým stroje posílají do mozku celý svět jako signál. Oni nepoznají, že není skutečný. Zdá se, že taková představa už nemusí být tak vzdálená, jak v roce 1999 působila.</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Říjen 2024:</b> vědci zmapovali celý mozek octomilky, <a href="https://vcresearch.berkeley.edu/news/researchers-simulate-fly-brain-laptop-human-brain-next" rel="noopener">139 255 neuronů</a>, a jeho model spustili na notebooku.</li>
+<li><b>Březen 2026:</b> americká firma oznámila, že digitální model mozku octomilky <a href="https://www.theregister.com/2026/03/16/digital_fruit_fly_brain_model/" rel="noopener">ovládal virtuální tělo</a>. Chodil a čistil si tykadla.</li>
+<li><b>Srpen 2025:</b> implantát na Stanfordu četl větu, kterou si člověk <a href="https://www.eurekalert.org/news-releases/1093888" rel="noopener">jen říkal v duchu</a>, s přesností až 74 %. Má pomoci lidem, kteří nemohou mluvit.</li>
+<li><b>Červen 2025:</b> britští vědci zahájili projekt, který má <a href="https://www.manchester.ac.uk/about/news/new-project-to-pioneer-the-principles-of-human-genome-synthesis/" rel="noopener">vytvořit lidskou DNA od základu</a>.</li>
+</ul></aside>
+<h3 class="chap" id="k26">26. Co bude mít největší hodnotu <em>Kdo bude držet za ruku nás a koho budeme držet my?</em></h3>
+<p>Když bude skoro všechno umělé, bude vzácné to, co umělé není. Dotek. Pohled do očí. Objetí. Lidské slovo, nedokonalé, autentické, opravdové.</p>
+<p>Už dnes trávíme čas s displejem telefonu víc než s lidmi okolo nás. Propojili jsme celý svět a ztrácíme spojení s tím, kdo sedí vedle. Může to být ještě horší. S chatboty si povídáme, roboti přicházejí do služeb i do války.</p>
+<p class="pull" aria-hidden="true">Propojili jsme celý svět a ztrácíme spojení s tím, kdo sedí vedle.</p>
+<p>Představuji si vlastní konec. Až budu umírat, bude mi možná chodit utírat zadek android. Bude levný a k nerozeznání od člověka. Možná bude i lepší. Nebude spěchat, nebude unavený a bude znát celý můj život lépe než můj nejlepší přítel.</p>
+<p>A já přitom budu ochoten zaplatit cokoliv za to, aby přišel skutečný, smrtelný člověk.</p>
+<figure><svg viewBox="0 0 760 400" role="img" aria-label="Do pokoje, kde někdo leží na lůžku, vchází osvětlenými dveřmi člověk"><rect x="0" y="0" width="760" height="400" rx="16" fill="var(--cds-chart-axis)" fill-opacity="0.22"></rect><line x1="0" x2="760" y1="312" y2="312" stroke="var(--cds-chart-axis)" stroke-width="2"></line><g><polygon points="110,312 236,312 420,400 60,400" fill="var(--cds-chart-status-warning)" fill-opacity="0.4"></polygon><rect x="110" y="76" width="126" height="236" fill="var(--cds-chart-status-warning)" fill-opacity="0.85"></rect><path d="M104 312V70H242V312" fill="none" stroke="var(--cds-text-primary)" stroke-width="6" stroke-linejoin="round"></path><polygon points="104,70 50,92 50,344 104,312" fill="var(--cds-surface-1)" stroke="var(--cds-text-primary)" stroke-width="4" stroke-linejoin="round"></polygon><circle cx="63" cy="212" r="5" fill="var(--cds-text-primary)"></circle></g><g fill="var(--cds-text-primary)"><circle cx="176" cy="148" r="21"></circle><path d="M144 246Q142 176 176 176Q210 176 208 246L200 250L196 316H180L176 258L172 316H156L152 250Z"></path></g><g fill="none" stroke="var(--cds-text-primary)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M330 214V340M330 278H384V340"></path></g><g><path d="M440 344V262M716 344V196" stroke="var(--cds-text-primary)" stroke-width="8" stroke-linecap="round"></path><rect x="440" y="290" width="276" height="30" rx="6" fill="var(--cds-text-primary)"></rect><rect x="630" y="250" width="80" height="40" rx="16" fill="var(--cds-surface-1)" stroke="var(--cds-text-primary)" stroke-width="3"></rect><circle cx="650" cy="240" r="22" fill="var(--cds-text-primary)"></circle><path d="M446 290V272Q470 238 540 246Q606 236 634 266V290Z" fill="var(--cds-surface-1)" stroke="var(--cds-text-primary)" stroke-width="3" stroke-linejoin="round"></path></g></svg><figcaption>Skutečný, smrtelný člověk.</figcaption></figure>
+<p>Proč? Snad proto, že android by přišel vždycky. Člověk přijít nemusí. Dává mi čas, kterého má sám jen omezeně, a ví, že jednou bude ležet na mém místě.</p>
+<p>Je v tom i nepříjemná otázka. Jestli bude lidská blízkost vzácná a drahá, kdo si ji bude moci dovolit?</p>
+<aside class="ev" aria-label="Události"><h4>Události</h4><ul>
+<li><b>Červen 2025:</b> podle Světové zdravotnické organizace se osamělost týká <a href="https://www.who.int/news-room/questions-and-answers/item/social-connection" rel="noopener">každého šestého člověka na světě</a>. Nejčastěji ji uvádějí dospívající.</li>
+<li><b>Červenec 2025:</b> v devíti studiích s více než 6 000 lidmi hodnotili účastníci <a href="https://www.eurekalert.org/news-releases/1088883" rel="noopener">stejnou odpověď jako vřelejší</a>, když věřili, že ji napsal člověk. Někteří na ni byli ochotni <a href="https://neurosciencenews.com/ai-human-empathy-psychology-29372/" rel="noopener">čekat i dny či týdny</a>.</li>
+<li><b>Květen 2026:</b> v Kalifornii začala <a href="https://health.ucdavis.edu/medical-center/news/headlines/uc-davis-launches-first-long-term-us-study-led-by-nurses-on-humanoid-robots-in-dementia-care/2026/05" rel="noopener">dlouhodobá studie s robotem Abi</a> mezi lidmi s demencí. Robot dělá společnost, tělesnou péči nezajišťuje.</li>
+<li><b>Březen 2026:</b> ukrajinská armáda uvedla <a href="https://www.aljazeera.com/amp/news/2026/5/1/what-do-ukraines-robot-soldiers-mean-for-the-future-of-warfare" rel="noopener">přes 9 000 misí pozemních robotů</a> na frontě za jediný měsíc. Nahrazují vojáky v nejnebezpečnějších úkolech, a tím je i chrání.</li>
+</ul></aside>
+<h3 class="chap" id="k27">27. K čemu jsme <em>Jaký je smysl našeho života?</em></h3>
+<p>Pořád se ptáme, k čemu budou lidé, až bude stroj ve všem lepší. Možná je ta otázka položená obráceně. Ptá se na člověka jako na nástroj. Dítě, starý rodič ani přítel pro nás nemají cenu proto, že jsou k něčemu užiteční.</p>
+<p>Možná tedy hodnota člověka nikdy nestála na tom, že myslí nejlépe. A možná právě tady je odpověď na otázku, k čemu je cítění. Díky němu se rozdělíme, i když se to nevyplatí. Díky němu nám na něčem záleží.</p>
+<p>Myslet sám za sebe a věřit druhým. První nás chrání před tím, aby za nás rozhodoval někdo jiný. Druhé před tím, abychom zůstali sami. Ani jedno nejde dohnat, až když se světlo vypne.</p>
+</article>
+<footer class="end">Pozadí této stránky se při čtení pomalu ohřívalo.</footer>
+</main>
+<script>
+(function(){
+  var root=document.documentElement,temp=document.getElementById('temp'),now=document.getElementById('now'),
+      heads=[].slice.call(document.querySelectorAll('.chap')),art=document.getElementById('text'),busy=false;
+  function draw(){
+    busy=false;
+    var r=art.getBoundingClientRect(),full=r.bottom+scrollY-innerHeight,t=Math.max(0,Math.min(1,scrollY/full));
+    root.style.setProperty('--t',t.toFixed(3));
+    temp.textContent=(20+t*79.99).toFixed(2).replace('.',',')+'\u00a0°C';
+    var cur=null;for(var i=0;i<heads.length&&heads[i].getBoundingClientRect().top<140;i++)cur=heads[i];
+    now.textContent=cur?cur.firstChild.textContent.trim():'Kolaps je zde.';
+    now.href=cur?'#'+cur.id:'#top';
+  }
+  function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+})();
+</script>
+</body>
+</html>
