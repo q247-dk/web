@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>85 vteřin do půlnoci</title>
+<title>Zbývá 85 vteřin</title>
 <meta name="description" content="Každá nová technologie nám něco usnadní a žádná sama o sobě nepálí. Dlouhé čtení o umělé inteligenci, závislosti a o tom, co z nás zbude.">
 <meta name="author" content="Dalibor">
 <link rel="canonical" href="https://q247.live/kolaps/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="cs_CZ">
-<meta property="og:title" content="85 vteřin do půlnoci">
+<meta property="og:title" content="Zbývá 85 vteřin">
 <meta property="og:description" content="Každá nová technologie nám něco usnadní a žádná sama o sobě nepálí. Dlouhé čtení o umělé inteligenci, závislosti a o tom, co z nás zbude.">
 <meta property="og:url" content="https://q247.live/kolaps/">
 <meta property="og:image" content="https://q247.live/kolaps/og.png">
@@ -122,11 +122,11 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
 </head>
 <body>
 <a class="skip" href="#text">Přeskočit na text</a>
-<div class="bar"><div><a href="#top" id="now">85 vteřin do půlnoci</a><output aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 12V7.5"/><path id="hand" d="M12 12V4.5" transform="rotate(-8.5 12 12)"/></svg><span id="left">85 s do půlnoci</span></output></div><i></i></div>
+<div class="bar"><div><a href="#top" id="now">Zbývá 85 vteřin</a><output aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 12V7.5"/><path id="hand" d="M12 12V4.5" transform="rotate(-8.5 12 12)"/></svg><span id="left">85 s do půlnoci</span></output></div><i></i></div>
 <main class="wrap" id="top">
 <header class="head">
-<h1>85 vteřin do půlnoci</h1>
-<p class="deck">Otázka nezní, zda přijde kolaps, ale kdy</p>
+<h1>Zbývá 85 vteřin</h1>
+<p class="deck">Otázka není zda, ale kdy, kde a jak moc</p>
 <p class="by">Dalibor · <time datetime="2026-12-22">22. prosince 2026</time> · 40 minut čtení</p>
 <p class="by"><a href="#sdilet">Sdílet článek</a></p>
 </header>
@@ -477,8 +477,8 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
 <div class="btns">
 <button type="button" id="native" hidden>Sdílet…</button>
 <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fq247.live%2Fkolaps%2F" target="_blank" rel="noopener">Facebook</a>
-<a href="https://x.com/intent/post?url=https%3A%2F%2Fq247.live%2Fkolaps%2F&amp;text=85%20vte%C5%99in%20do%20p%C5%AFlnoci" target="_blank" rel="noopener">X</a>
-<a href="https://wa.me/?text=85%20vte%C5%99in%20do%20p%C5%AFlnoci%20https%3A%2F%2Fq247.live%2Fkolaps%2F" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://x.com/intent/post?url=https%3A%2F%2Fq247.live%2Fkolaps%2F&amp;text=Zb%C3%BDv%C3%A1%2085%20vte%C5%99in" target="_blank" rel="noopener">X</a>
+<a href="https://wa.me/?text=Zb%C3%BDv%C3%A1%2085%20vte%C5%99in%20https%3A%2F%2Fq247.live%2Fkolaps%2F" target="_blank" rel="noopener">WhatsApp</a>
 <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fq247.live%2Fkolaps%2F" target="_blank" rel="noopener">LinkedIn</a>
 <button type="button" id="copy">Kopírovat odkaz</button>
 </div>
@@ -521,14 +521,14 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
     left.textContent=(s>999?'1\u00a0'+('00'+s%1000).slice(-3):s)+'\u00a0s do půlnoci';
     hand.setAttribute('transform','rotate('+(-s/10)+' 12 12)');
     var cur=null;for(var i=0;i<heads.length&&heads[i].getBoundingClientRect().top<140;i++)cur=heads[i];
-    now.textContent=cur?cur.firstChild.textContent.trim():'85 vteřin do půlnoci';
+    now.textContent=cur?cur.firstChild.textContent.trim():'Zbývá 85 vteřin';
     now.href=cur?'#'+cur.closest('[id]').id:'#top';
   }
   function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
 
   var URL_='https://q247.live/kolaps/',said=document.getElementById('said'),nat=document.getElementById('native');
-  if(navigator.share){nat.hidden=false;nat.onclick=function(){navigator.share({title:'85 vteřin do půlnoci',url:URL_}).catch(function(){})}}
+  if(navigator.share){nat.hidden=false;nat.onclick=function(){navigator.share({title:'Zbývá 85 vteřin',url:URL_}).catch(function(){})}}
   document.getElementById('copy').onclick=function(){
     var ok=function(){said.textContent='Odkaz je zkopírovaný.'},no=function(){said.textContent='Zkopírujte odkaz ručně: '+URL_};
     if(navigator.clipboard)navigator.clipboard.writeText(URL_).then(ok,no);else no();
