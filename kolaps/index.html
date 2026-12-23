@@ -102,7 +102,14 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
 .btns>:hover{background:var(--ink);color:var(--bg)}.btns>[hidden]{display:none}
 .hint{font-size:1rem;line-height:1.5;color:var(--soft);margin:14px 0 0}
 .bar svg{width:20px;height:20px;flex:none}
-.clock{margin-top:72px;padding-top:20px;border-top:6px solid var(--heat);font-family:var(--sans)}
+.nw{white-space:nowrap}.num,.big strong{font-variant-numeric:tabular-nums}
+.wrap>.big{position:relative;width:100vw;max-width:none;margin:clamp(88px,13vw,150px) calc(50% - 50vw) 0;height:calc(100vh - 49px);height:calc(100svh - 49px);min-height:480px;overflow:hidden;background:#1c0705;color:#fff4e8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--sans);text-align:center}
+.big svg{position:absolute;inset:0;width:100%;height:100%}.big path{fill:#c22d12}.big .off{fill:#341009}
+.big p,.big strong{position:relative;margin:0}
+.big p{font-weight:800;font-size:clamp(2.5rem,min(11vw,10svh),7rem);line-height:1;letter-spacing:-.035em}
+.big strong{display:block;font-weight:900;font-size:min(67vw,68svh);line-height:.86;letter-spacing:-.015em;padding:.02em 0 .06em}
+@media (prefers-reduced-motion:no-preference){.beat{animation:beat .5s cubic-bezier(.2,.8,.3,1)}@keyframes beat{from{transform:scale(1.07)}}}
+.clock{margin-top:72px;font-family:var(--sans)}
 .clock h2{font-weight:800;font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
 .clock p{font-size:1.0625rem;line-height:1.55;margin-bottom:1em}
 .clock .dial{display:block;width:168px;height:168px;margin:0 0 20px}
@@ -113,11 +120,13 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
 .clock td{padding:6px 0}.clock td div{display:flex;align-items:center;gap:10px}
 .clock i{flex:none;height:16px;border-radius:0 4px 4px 0;background:var(--cds-chart-axis);width:calc((100% - 5.2em)*var(--v)/180)}
 .clock .last{font-weight:750}.clock .last th{font-weight:750}.clock .last i{background:var(--heat)}
-.up{margin-top:36px}.wrap>.up{margin-bottom:0}
-.end{margin-top:40px;margin-bottom:0;padding:18px 0 72px;border-top:1px solid var(--rule);font:500 1rem/1.5 var(--sans);color:var(--soft)}
+.wrap>.up{margin-top:48px;margin-bottom:0;padding-bottom:72px}
 @media (min-width:760px){body{font-size:1.3125rem}.lead{font-size:1.5rem}}
 @media (max-width:600px){.wrap>figure{margin-left:-20px;margin-right:-20px;padding:0 6px}figcaption{padding:0 14px}figure svg text{font-size:20px}figure svg [x="630"]{transform:translateX(-14px)}}
 @media print{.bar,.toc{display:none}}
+/* titulek drží stejný počet řádků, ať odpočet ukazuje cokoli */
+h1{white-space:nowrap}
+@media (max-width:1140px){h1 .nw{display:block}}
 </style>
 </head>
 <body>
@@ -125,7 +134,7 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
 <div class="bar"><div><a href="#top" id="now">Zbývá 85 vteřin</a><output aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 12V7.5"/><path id="hand" d="M12 12V4.5" transform="rotate(-8.5 12 12)"/></svg><span id="left">85 s do půlnoci</span></output></div><i></i></div>
 <main class="wrap" id="top">
 <header class="head">
-<h1>Zbývá 85 vteřin</h1>
+<h1 aria-label="Zbývá 85 vteřin"><span data-verb>Zbývá</span> <span class="nw"><span class="num" data-n>85</span> <span data-unit>vteřin</span></span></h1>
 <p class="deck">Otázka není zda, ale kdy, kde a jak moc</p>
 <p class="by">Dalibor · <time datetime="2026-12-22">22. prosince 2026</time> · 40 minut čtení</p>
 <p class="by"><a href="#sdilet">Sdílet článek</a></p>
@@ -472,6 +481,26 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
 <li><b>Červen 2025:</b> britští vědci zahájili projekt, který má <a href="https://www.manchester.ac.uk/about/news/new-project-to-pioneer-the-principles-of-human-genome-synthesis/" rel="noopener">vytvořit lidskou DNA od základu</a>.</li>
 </ul></aside>
 </article>
+<section class="big" id="odpocet" role="img" aria-label="Už jen 85 vteřin">
+<svg viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0L16 -1500L95 -1497Z"/><path d="M0 0L126 -1495L206 -1486Z"/><path d="M0 0L236 -1481L315 -1467Z"/><path d="M0 0L345 -1460L422 -1439Z"/><path d="M0 0L452 -1430L527 -1404Z"/><path d="M0 0L556 -1393L630 -1361Z"/><path d="M0 0L658 -1348L728 -1311Z"/><path d="M0 0L755 -1296L823 -1254Z"/><path d="M0 0L849 -1237L914 -1190Z"/><path d="M0 0L938 -1170L999 -1119Z"/><path d="M0 0L1022 -1098L1079 -1042Z"/><path d="M0 0L1100 -1020L1153 -960Z"/><path d="M0 0L1173 -935L1221 -872Z"/><path d="M0 0L1238 -846L1282 -779Z"/><path d="M0 0L1298 -753L1336 -682Z"/><path d="M0 0L1350 -655L1383 -582Z"/><path d="M0 0L1394 -553L1422 -478Z"/><path d="M0 0L1431 -449L1453 -372Z"/><path d="M0 0L1461 -342L1477 -264Z"/><path d="M0 0L1482 -233L1492 -154Z"/><path d="M0 0L1495 -123L1499 -43Z"/><path d="M0 0L1500 -12L1498 68Z"/><path d="M0 0L1497 99L1489 178Z"/><path d="M0 0L1485 209L1472 288Z"/><path d="M0 0L1466 318L1447 396Z"/><path d="M0 0L1438 425L1414 501Z"/><path d="M0 0L1403 530L1373 604Z"/><path d="M0 0L1360 633L1324 704Z"/><path d="M0 0L1310 731L1269 800Z"/><path d="M0 0L1252 826L1206 892Z"/><path d="M0 0L1188 916L1137 978Z"/><path d="M0 0L1117 1001L1062 1059Z"/><path d="M0 0L1040 1081L981 1135Z"/><path d="M0 0L957 1155L894 1204Z"/><path d="M0 0L869 1223L803 1267Z"/><path d="M0 0L776 1283L707 1323Z"/><path d="M0 0L680 1337L607 1372Z"/><path d="M0 0L579 1384L504 1413Z"/><path d="M0 0L475 1423L399 1446Z"/><path d="M0 0L369 1454L291 1472Z"/><path d="M0 0L260 1477L181 1489Z"/><path d="M0 0L151 1492L71 1498Z"/><path d="M0 0L40 1499L-40 1499Z"/><path d="M0 0L-71 1498L-151 1492Z"/><path d="M0 0L-181 1489L-260 1477Z"/><path d="M0 0L-291 1472L-369 1454Z"/><path d="M0 0L-399 1446L-475 1423Z"/><path d="M0 0L-504 1413L-579 1384Z"/><path d="M0 0L-607 1372L-680 1337Z"/><path d="M0 0L-707 1323L-776 1283Z"/><path d="M0 0L-803 1267L-869 1223Z"/><path d="M0 0L-894 1204L-957 1155Z"/><path d="M0 0L-981 1135L-1040 1081Z"/><path d="M0 0L-1062 1059L-1117 1001Z"/><path d="M0 0L-1137 978L-1188 916Z"/><path d="M0 0L-1206 892L-1252 826Z"/><path d="M0 0L-1269 800L-1310 731Z"/><path d="M0 0L-1324 704L-1360 633Z"/><path d="M0 0L-1373 604L-1403 530Z"/><path d="M0 0L-1414 501L-1438 425Z"/><path d="M0 0L-1447 396L-1466 318Z"/><path d="M0 0L-1472 288L-1485 209Z"/><path d="M0 0L-1489 178L-1497 99Z"/><path d="M0 0L-1498 68L-1500 -12Z"/><path d="M0 0L-1499 -43L-1495 -123Z"/><path d="M0 0L-1492 -154L-1482 -233Z"/><path d="M0 0L-1477 -264L-1461 -342Z"/><path d="M0 0L-1453 -372L-1431 -449Z"/><path d="M0 0L-1422 -478L-1394 -553Z"/><path d="M0 0L-1383 -582L-1350 -655Z"/><path d="M0 0L-1336 -682L-1298 -753Z"/><path d="M0 0L-1282 -779L-1238 -846Z"/><path d="M0 0L-1221 -872L-1173 -935Z"/><path d="M0 0L-1153 -960L-1100 -1020Z"/><path d="M0 0L-1079 -1042L-1022 -1098Z"/><path d="M0 0L-999 -1119L-938 -1170Z"/><path d="M0 0L-914 -1190L-849 -1237Z"/><path d="M0 0L-823 -1254L-755 -1296Z"/><path d="M0 0L-728 -1311L-658 -1348Z"/><path d="M0 0L-630 -1361L-556 -1393Z"/><path d="M0 0L-527 -1404L-452 -1430Z"/><path d="M0 0L-422 -1439L-345 -1460Z"/><path d="M0 0L-315 -1467L-236 -1481Z"/><path d="M0 0L-206 -1486L-126 -1495Z"/><path d="M0 0L-95 -1497L-16 -1500Z"/></svg>
+<p>Už jen</p><strong data-n>85</strong><p data-unit>vteřin</p>
+</section>
+<section class="clock" id="hodiny" aria-labelledby="hh">
+<h2 id="hh"><strong>Do posledního soudu zbývá 85 vteřin</strong></h2>
+<svg class="dial" viewBox="0 0 200 200" role="img" aria-label="Hodiny, které ukazují 85 vteřin před půlnocí" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"><circle cx="100" cy="100" r="95" fill="var(--cds-surface-1)"/><path d="M100 14V30" transform="rotate(0 100 100)"/><path d="M100 14V22" transform="rotate(30 100 100)"/><path d="M100 14V22" transform="rotate(60 100 100)"/><path d="M100 14V30" transform="rotate(90 100 100)"/><path d="M100 14V22" transform="rotate(120 100 100)"/><path d="M100 14V22" transform="rotate(150 100 100)"/><path d="M100 14V30" transform="rotate(180 100 100)"/><path d="M100 14V22" transform="rotate(210 100 100)"/><path d="M100 14V22" transform="rotate(240 100 100)"/><path d="M100 14V30" transform="rotate(270 100 100)"/><path d="M100 14V22" transform="rotate(300 100 100)"/><path d="M100 14V22" transform="rotate(330 100 100)"/><path d="M100 100V56" stroke-width="9" transform="rotate(-.7 100 100)"/><path d="M100 100V28" stroke="var(--cds-chart-status-critical)" stroke-width="6" transform="rotate(-8.5 100 100)"/><circle cx="100" cy="100" r="6" fill="var(--ink)"/></svg>
+<p>Tolik ukazují symbolické Hodiny posledního soudu. Od roku 1947 je nastavuje americká organizace Bulletin of the Atomic Scientists a půlnoc na nich znamená globální katastrofu. Dne 27. ledna 2026 je posunula <a href="https://thebulletin.org/doomsday-clock/" rel="noopener">na 85 vteřin před půlnoc, nejblíž v celé jejich historii</a>. O rok dřív to bylo 89 vteřin.</p><p>Mezi důvody uvedla <a href="https://thebulletin.org/doomsday-clock/2026-statement/" rel="noopener">jaderné zbraně, změnu klimatu, zneužití biotechnologií a umělou inteligenci</a>. Hodiny nepředpovídají datum. Vyjadřují, jak blízko katastrofě podle odborníků jsme, a jejich ručička se už v minulosti vrátila i zpátky.</p>
+<p>Čas určuje <a href="https://thebulletin.org/virtual-tour/who-sets-the-doomsday-clock/" rel="noopener">rada pro vědu a bezpečnost</a> této organizace. Založili ji v roce 1945 Albert Einstein, J. Robert Oppenheimer a vědci z Chicagské univerzity, kteří pracovali na prvních atomových zbraních. První nastavení v roce 1947 bylo sedm minut do půlnoci. Další se má vyhlásit 26. ledna 2027.</p>
+<table><caption>Kolik vteřin zbývalo do půlnoci</caption><tbody>
+<tr><th scope="row">2015–2016</th><td><div><i style="--v:180"></i>180 s</div></td></tr>
+<tr><th scope="row">2017</th><td><div><i style="--v:150"></i>150 s</div></td></tr>
+<tr><th scope="row">2018–2019</th><td><div><i style="--v:120"></i>120 s</div></td></tr>
+<tr><th scope="row">2020–2022</th><td><div><i style="--v:100"></i>100 s</div></td></tr>
+<tr><th scope="row">2023–2024</th><td><div><i style="--v:90"></i>90 s</div></td></tr>
+<tr><th scope="row">2025</th><td><div><i style="--v:89"></i>89 s</div></td></tr>
+<tr class=last><th scope="row">2026</th><td><div><i style="--v:85"></i>85 s</div></td></tr>
+</tbody></table>
+<p>Nejdál od půlnoci byly v roce 1991, po konci studené války: 17 minut, tedy 1 020 vteřin. Od této hodnoty odpočítávají hodiny v horní liště této stránky. Na konci článku se zastaví na dnešní hodnotě.</p>
+</section>
 <section class="share" id="sdilet" aria-labelledby="sh">
 <h2 id="sh">Pošlete to dál</h2>
 <div class="btns">
@@ -490,24 +519,7 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
 <p class="hint">Na mobilu vyberte v nabídce Instagram. Na počítači se soubor stáhne. Odkaz na článek přidáte do Story nálepkou Odkaz.</p>
 <p class="hint" id="said" role="status"></p>
 </section>
-<section class="clock" id="hodiny" aria-labelledby="hh">
-<h2 id="hh"><strong>Do posledního soudu zbývá 85 vteřin</strong></h2>
-<svg class="dial" viewBox="0 0 200 200" role="img" aria-label="Hodiny, které ukazují 85 vteřin před půlnocí" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"><circle cx="100" cy="100" r="95" fill="var(--cds-surface-1)"/><path d="M100 14V30" transform="rotate(0 100 100)"/><path d="M100 14V22" transform="rotate(30 100 100)"/><path d="M100 14V22" transform="rotate(60 100 100)"/><path d="M100 14V30" transform="rotate(90 100 100)"/><path d="M100 14V22" transform="rotate(120 100 100)"/><path d="M100 14V22" transform="rotate(150 100 100)"/><path d="M100 14V30" transform="rotate(180 100 100)"/><path d="M100 14V22" transform="rotate(210 100 100)"/><path d="M100 14V22" transform="rotate(240 100 100)"/><path d="M100 14V30" transform="rotate(270 100 100)"/><path d="M100 14V22" transform="rotate(300 100 100)"/><path d="M100 14V22" transform="rotate(330 100 100)"/><path d="M100 100V56" stroke-width="9" transform="rotate(-.7 100 100)"/><path d="M100 100V28" stroke="var(--cds-chart-status-critical)" stroke-width="6" transform="rotate(-8.5 100 100)"/><circle cx="100" cy="100" r="6" fill="var(--ink)"/></svg>
-<p>Tolik ukazují symbolické Hodiny posledního soudu. Od roku 1947 je nastavuje americká organizace Bulletin of the Atomic Scientists a půlnoc na nich znamená globální katastrofu. Dne 27. ledna 2026 je posunula <a href="https://thebulletin.org/doomsday-clock/" rel="noopener">na 85 vteřin před půlnoc, nejblíž v celé jejich historii</a>. O rok dřív to bylo 89 vteřin.</p><p>Mezi důvody uvedla <a href="https://thebulletin.org/doomsday-clock/2026-statement/" rel="noopener">jaderné zbraně, změnu klimatu, zneužití biotechnologií a umělou inteligenci</a>. Hodiny nepředpovídají datum. Vyjadřují, jak blízko katastrofě podle odborníků jsme, a jejich ručička se už v minulosti vrátila i zpátky.</p>
-<p>Čas určuje <a href="https://thebulletin.org/virtual-tour/who-sets-the-doomsday-clock/" rel="noopener">rada pro vědu a bezpečnost</a> této organizace. Založili ji v roce 1945 Albert Einstein, J. Robert Oppenheimer a vědci z Chicagské univerzity, kteří pracovali na prvních atomových zbraních. První nastavení v roce 1947 bylo sedm minut do půlnoci. Další se má vyhlásit 26. ledna 2027.</p>
-<table><caption>Kolik vteřin zbývalo do půlnoci</caption><tbody>
-<tr><th scope="row">2015–2016</th><td><div><i style="--v:180"></i>180 s</div></td></tr>
-<tr><th scope="row">2017</th><td><div><i style="--v:150"></i>150 s</div></td></tr>
-<tr><th scope="row">2018–2019</th><td><div><i style="--v:120"></i>120 s</div></td></tr>
-<tr><th scope="row">2020–2022</th><td><div><i style="--v:100"></i>100 s</div></td></tr>
-<tr><th scope="row">2023–2024</th><td><div><i style="--v:90"></i>90 s</div></td></tr>
-<tr><th scope="row">2025</th><td><div><i style="--v:89"></i>89 s</div></td></tr>
-<tr class=last><th scope="row">2026</th><td><div><i style="--v:85"></i>85 s</div></td></tr>
-</tbody></table>
-<p>Nejdál od půlnoci byly v roce 1991, po konci studené války: 17 minut, tedy 1 020 vteřin. Od této hodnoty odpočítávají hodiny v horní liště této stránky. Na konci článku se zastaví na dnešní hodnotě.</p>
-</section>
 <p class="up btns"><a href="#top">↑ Zpět nahoru</a></p>
-<footer class="end">Pozadí této stránky se při čtení pomalu ohřívalo.</footer>
 </main>
 <script>
 (function(){
@@ -526,6 +538,23 @@ figcaption{font:500 .9375rem/1.45 var(--sans);color:var(--soft);margin-top:14px;
   }
   function ask(){if(!busy){busy=true;requestAnimationFrame(draw)}}
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+
+  // Odpočet v titulku a na konci: 85, 84 … 1 a znovu od začátku.
+  var start=Date.now(),shown=TO,all=function(q){return [].slice.call(document.querySelectorAll(q))},
+      nums=all('[data-n]'),units=all('[data-unit]'),verb=document.querySelector('[data-verb]'),rays=all('.big path'),big=document.querySelector('.big strong');
+  function tick(){
+    var gone=Math.floor((Date.now()-start)/1000)%TO,n=TO-gone;
+    if(n!==shown){
+      shown=n;
+      var few=n>1&&n<5,unit=n===1?'vteřina':few?'vteřiny':'vteřin';
+      nums.forEach(function(e){e.textContent=n});units.forEach(function(e){e.textContent=unit});
+      verb.textContent=few?'Zbývají':'Zbývá';
+      rays.forEach(function(r,k){r.classList.toggle('off',k<gone)});
+      big.classList.remove('beat');void big.offsetWidth;big.classList.add('beat');
+    }
+    setTimeout(tick,1005-(Date.now()-start)%1000);
+  }
+  tick();
 
   var URL_='https://q247.live/kolaps/',said=document.getElementById('said'),nat=document.getElementById('native');
   if(navigator.share){nat.hidden=false;nat.onclick=function(){navigator.share({title:'Zbývá 85 vteřin',url:URL_}).catch(function(){})}}
